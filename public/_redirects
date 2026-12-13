@@ -1,0 +1,15 @@
+# Cloudflare Pages / Netlify-style redirects
+# Keeps old single-site links working now that content has moved under /villa
+
+/#rooms              /villa#stay                 301
+/#stay               /villa#stay                 301
+/#story              /villa#story                 301
+/#location           /villa#location              301
+/#gallery             /gallery                    301
+/#contact             /contact                    301
+/#reviews             /villa#reviews               301
+/rooms                /villa#stay                 301
+/about-us              /about                      301
+/booking               /contact                    301
+
+# Legacy domain typo -> correct domain is handled at DNS/host level, not here.

@@ -1,0 +1,70 @@
+---
+import { waLink, telLink } from '../lib/whatsapp';
+
+interface Props {
+  site: {
+    phone: string;
+    whatsapp: string;
+    email: string;
+    address: string;
+    sinhalaFooter: string;
+    social: Record<string, string | undefined>;
+  };
+}
+const { site } = Astro.props;
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">Access Green</div>
+        <p style="max-width: 36ch; color: rgba(250,246,238,0.75);">
+          Private hilltop villas on Rumassala, Galle — a five-minute walk from Jungle Beach, and one message from a booking.
+        </p>
+        <p lang="si" style="color: rgba(250,246,238,0.6); font-size: 0.85rem;">{site.sinhalaFooter}</p>
+      </div>
+
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="/villa">Villa Access Green</a></li>
+          <li><a href="/tourism">Tourism</a></li>
+          <li><a href="/construction">Construction</a></li>
+          <li><a href="/gallery">Gallery</a></li>
+          <li><a href="/about">About</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href={waLink(site.whatsapp)}>WhatsApp: +{site.whatsapp}</a></li>
+          <li><a href={telLink(site.phone)}>{site.phone}</a></li>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li>{site.address}</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Follow</h4>
+        <ul>
+          {site.social.facebook && <li><a href={site.social.facebook} target="_blank" rel="noopener noreferrer">Facebook</a></li>}
+          {site.social.instagram && <li><a href={site.social.instagram} target="_blank" rel="noopener noreferrer">Instagram</a></li>}
+          {site.social.tiktok && <li><a href={site.social.tiktok} target="_blank" rel="noopener noreferrer">TikTok</a></li>}
+          {site.social.youtube && <li><a href={site.social.youtube} target="_blank" rel="noopener noreferrer">YouTube</a></li>}
+          {!site.social.facebook && !site.social.instagram && !site.social.tiktok && !site.social.youtube && (
+            <li style="color: rgba(250,246,238,0.4);">Add links in the CMS</li>
+          )}
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© {year} Access Green, Rumassala, Galle. Bookings handled directly by the property.</span>
+      <span>
+        <a href="/contact">Contact</a> · <a href="/gallery">Gallery</a>
+      </span>
+    </div>
+  </div>
+</footer>

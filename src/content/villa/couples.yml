@@ -1,0 +1,20 @@
+section: couples
+data:
+  label: "Private for Two"
+  heading: "The villa that lets couples disappear together."
+  body: "Wake up to birdsong, spend the day in your own garden hideaway, and come back to a space where every corner feels quietly yours. No shared rooms, no interruptions, no strangers passing by."
+  points:
+    - title: "Complete privacy"
+      text: "Hilltop calm, a private gate, and a stay that feels made for just the two of you."
+    - title: "Romantic pace"
+      text: "Slow mornings, sunset views, and space to actually relax together."
+    - title: "Couple-ready stays"
+      text: "Perfect for honeymoons, anniversaries, proposals, and low-key escapes."
+  image:
+    src: "/uploads/villa/couples.jpg"
+    alt: "Couple relaxing at Villa Access Green"
+  imageCaption: "For honeymoons, anniversaries, and secret escapes — Quiet luxury, jungle air, and the feeling of having the whole place to yourselves."
+  tags:
+    - "Private garden"
+    - "Sunset atmosphere"
+    - "No shared spaces"

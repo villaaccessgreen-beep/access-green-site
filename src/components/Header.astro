@@ -1,0 +1,62 @@
+---
+import { waLink } from '../lib/whatsapp';
+
+interface Props {
+  whatsapp: string;
+  currentPath: string;
+}
+const { whatsapp, currentPath } = Astro.props;
+
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/villa', label: 'Villa' },
+  { href: '/tourism', label: 'Tourism' },
+  { href: '/construction', label: 'Construction' },
+  { href: '/gallery', label: 'Gallery' },
+  { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Contact' },
+];
+
+function isActive(href: string) {
+  if (href === '/') return currentPath === '/';
+  return currentPath.startsWith(href);
+}
+---
+<header class="site-header">
+  <div class="container">
+    <a href="/" class="brand">
+      <span class="brand-name">Access Green</span>
+      <span class="brand-sub">Villa · Tourism · Construction</span>
+    </a>
+
+    <nav class="nav" aria-label="Primary">
+      {links.map((l) => (
+        <a href={l.href} aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a>
+      ))}
+    </nav>
+
+    <div class="header-actions">
+      <a href={waLink(whatsapp, 'Hi, I would like to know more about Access Green.')} class="btn btn--primary btn--sm" target="_blank" rel="noopener noreferrer">
+        WhatsApp Us
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span>
+      </button>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">
+    {links.map((l) => (
+      <a href={l.href} aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a>
+    ))}
+  </nav>
+</header>
+
+<script>
+  const toggle = document.getElementById('nav-toggle');
+  const menu = document.getElementById('mobile-nav');
+  toggle?.addEventListener('click', () => {
+    const open = menu?.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+</script>

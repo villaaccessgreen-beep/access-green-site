@@ -1,0 +1,21 @@
+brandName: "Access Green"
+villaBrandName: "Villa Access Green"
+domain: "https://villaaccessgreen.com"
+phone: "+94 74 141 8370"
+whatsapp: "94763711177"
+email: "reviews@villaaccessgreen.com"
+address: "Rumassala, Galle, Southern Province, Sri Lanka"
+sinhalaTagline: "සොබාදහමින් වට වූ පෞද්ගලික නවාතැනක් — සාදරයෙන් පිළිගනිමු"
+sinhalaFooter: "විලා ඇක්සස් ග්‍රීන් - රූමස්සල, ගාල්ල"
+social:
+  facebook: ""
+  instagram: ""
+  tiktok: ""
+  youtube: ""
+ratingBadges:
+  show: false
+  tripadvisor: 4.8
+  google: 4.9
+  bookingcom: 9.3
+  airbnb: 4.8
+web3formsKeyNote: "Set PUBLIC_WEB3FORMS_KEY in your environment / Cloudflare Pages settings. See README."

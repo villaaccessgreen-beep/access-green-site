@@ -1,0 +1,33 @@
+---
+// Shared Web3Forms AJAX submit handler for any <form data-form="...">.
+---
+<script>
+  document.querySelectorAll('form[data-form]').forEach((form) => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = form.querySelector('[data-status]');
+      const submitBtn = form.querySelector('button[type="submit"]') as HTMLButtonElement | null;
+      if (submitBtn) submitBtn.disabled = true;
+      if (status) status.textContent = 'Sending…';
+      try {
+        const formData = new FormData(form as HTMLFormElement);
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: formData,
+          headers: { Accept: 'application/json' },
+        });
+        const json = await res.json();
+        if (json.success) {
+          if (status) status.textContent = 'Thank you — your message has been sent. We will reply as soon as we can.';
+          (form as HTMLFormElement).reset();
+        } else {
+          if (status) status.textContent = 'Something went wrong. Please try WhatsApp instead.';
+        }
+      } catch {
+        if (status) status.textContent = 'Something went wrong. Please try WhatsApp instead.';
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    });
+  });
+</script>

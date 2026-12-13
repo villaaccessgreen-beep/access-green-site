@@ -1,0 +1,53 @@
+---
+---
+<form class="form-card stack" action="https://api.web3forms.com/submit" method="POST" data-form="quote">
+  <input type="hidden" name="access_key" value={import.meta.env.PUBLIC_WEB3FORMS_KEY ?? ''} />
+  <input type="hidden" name="subject" value="New construction quote request — Access Green" />
+  <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" autocomplete="off" />
+
+  <div class="form-grid form-grid--2col">
+    <div class="field">
+      <label for="q-name">Full name</label>
+      <input id="q-name" name="name" type="text" required />
+    </div>
+    <div class="field">
+      <label for="q-phone">Phone / WhatsApp</label>
+      <input id="q-phone" name="phone" type="tel" required />
+    </div>
+    <div class="field">
+      <label for="q-email">Email</label>
+      <input id="q-email" name="email" type="email" />
+    </div>
+    <div class="field">
+      <label for="q-type">Service needed</label>
+      <select id="q-type" name="project_type" required>
+        <option value="">Select one…</option>
+        <option>Electrical work and house wiring</option>
+        <option>Plumbing and finishing</option>
+        <option>Aluminium, carpentry and ironwork</option>
+        <option>Cooling, solar and hot-water systems</option>
+        <option>Hotel and villa maintenance</option>
+        <option>Swimming-pool construction</option>
+        <option>Landscaping</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="q-location">Project location</label>
+      <input id="q-location" name="location" type="text" />
+    </div>
+    <div class="field field--full">
+      <label for="q-message">Tell us about the project</label>
+      <textarea id="q-message" name="message" rows="5" required></textarea>
+    </div>
+  </div>
+
+  <button type="submit" class="btn btn--primary">Request a Quote</button>
+  <p class="form-note" data-status></p>
+
+  {!import.meta.env.PUBLIC_WEB3FORMS_KEY && (
+    <p class="form-note" style="color:#a4440c;">
+      Web3Forms access key is not set yet — set PUBLIC_WEB3FORMS_KEY so this form can send. See the README.
+    </p>
+  )}
+</form>

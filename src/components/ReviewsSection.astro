@@ -1,0 +1,45 @@
+---
+interface Review { name: string; source: string; rating: number; text: string; date: Date; }
+interface RatingBadges {
+  show: boolean;
+  tripadvisor?: number;
+  google?: number;
+  bookingcom?: number;
+  airbnb?: number;
+}
+interface Props {
+  reviews: Review[];
+  ratingBadges?: RatingBadges;
+}
+const { reviews, ratingBadges } = Astro.props;
+const stars = (n: number) => '★'.repeat(Math.round(n)) + '☆'.repeat(5 - Math.round(n));
+---
+{(reviews.length > 0 || ratingBadges?.show) && (
+  <section id="reviews" class="section--tight">
+    <div class="container stack">
+      <h2 class="center">What Guests Say</h2>
+
+      {ratingBadges?.show && (
+        <div class="rating-strip">
+          {ratingBadges.tripadvisor && <div class="rating-item"><div class="score">{ratingBadges.tripadvisor}</div><div class="src">Tripadvisor</div></div>}
+          {ratingBadges.google && <div class="rating-item"><div class="score">{ratingBadges.google}</div><div class="src">Google</div></div>}
+          {ratingBadges.bookingcom && <div class="rating-item"><div class="score">{ratingBadges.bookingcom}</div><div class="src">Booking.com</div></div>}
+          {ratingBadges.airbnb && <div class="rating-item"><div class="score">{ratingBadges.airbnb}</div><div class="src">Airbnb</div></div>}
+        </div>
+      )}
+
+      {reviews.length > 0 && (
+        <div class="review-grid">
+          {reviews.map((r) => (
+            <div class="review-card">
+              <div class="review-stars" aria-label={`${r.rating} out of 5 stars`}>{stars(r.rating)}</div>
+              <p>{r.text}</p>
+              <div class="name">{r.name}</div>
+              <div class="source">{r.source} · {r.date.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' })}</div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+)}

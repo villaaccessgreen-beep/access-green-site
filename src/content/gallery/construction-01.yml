@@ -1,0 +1,6 @@
+group: "Construction"
+category: construction
+order: 42
+image:
+  src: "/uploads/gallery/construction-01.jpg"
+  alt: "Construction photo 1"

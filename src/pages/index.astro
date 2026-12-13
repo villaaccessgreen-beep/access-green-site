@@ -1,0 +1,150 @@
+---
+import { getEntry, getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import ContentCard from '../components/ContentCard.astro';
+import Icon from '../components/Icon.astro';
+import { waLink } from '../lib/whatsapp';
+
+const settings = (await getEntry('site', 'settings'))!.data;
+const hero = (await getEntry('villa', 'hero'))!.data.data;
+
+const tours = (await getCollection('tours', ({ data }) => !data.draft && !data.placeholder))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 3);
+const projects = (await getCollection('projects', ({ data }) => !data.draft && !data.placeholder))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 3);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: 'Access Green',
+  url: settings.domain,
+  telephone: settings.phone,
+  email: settings.email,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Galle',
+    addressRegion: 'Southern Province',
+    addressCountry: 'LK',
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: 6.0162766, longitude: 80.2410883 },
+  sameAs: Object.values(settings.social).filter(Boolean),
+};
+---
+<BaseLayout
+  title="Access Green — Private Villas, Tourism & Construction in Galle, Sri Lanka"
+  description="Access Green is a Galle-based group offering private hilltop villa stays on Rumassala, curated south-coast tourism experiences, and a construction & renovation service."
+  path="/"
+  image={hero.image.src}
+  jsonLd={jsonLd}
+>
+  <Hero
+    eyebrow="Galle · Sri Lanka"
+    heading="Stay, Explore, and {em}Build{/em} with Access Green"
+    subtext="A hilltop villa above Rumassala, curated tours along the south coast, and a construction team that builds and renovates with the same quiet care."
+    sinhalaLine={settings.sinhalaTagline}
+    image={hero.image}
+    whatsapp={settings.whatsapp}
+    primaryButton={{ label: 'Book the Villa', whatsappMessage: 'Hi, I would like to book Villa Access Green. Please share availability and rates.' }}
+    secondaryButton={{ label: 'Explore the Group', href: '#pillars' }}
+  />
+
+  <section id="pillars">
+    <div class="container stack">
+      <div class="center" style="max-width: 60ch;">
+        <span class="eyebrow">One Group, Three Ways In</span>
+        <h2>Everything Access Green Does</h2>
+        <p class="lead center">From a private jungle stay to a guided day out, to building the next project on the south coast — one group, one standard of care.</p>
+      </div>
+      <div class="card-grid card-grid--3">
+        <div class="pillar-card">
+          <Icon name="leaf" class="icon" style="width:32px;height:32px;color:#b99a5b;" />
+          <h3>Stay</h3>
+          <p>Private one- and four-bedroom villas on Rumassala hilltop, five minutes from Jungle Beach.</p>
+          <a class="btn btn--on-dark btn--outline" href="/villa">Visit Villa Access Green</a>
+        </div>
+        <div class="pillar-card">
+          <Icon name="pin" style="width:32px;height:32px;color:#b99a5b;" />
+          <h3>Tours</h3>
+          <p>Airport transfers, private tours, vehicle hire, diving and boat trips around Galle and the south coast.</p>
+          <a class="btn btn--on-dark btn--outline" href="/tourism">See Tourism Services</a>
+        </div>
+        <div class="pillar-card">
+          <Icon name="building" style="width:32px;height:32px;color:#b99a5b;" />
+          <h3>Build</h3>
+          <p>Electrical, plumbing, masonry, solar and hot-water systems, hotel and villa maintenance, pool construction and landscaping.</p>
+          <a class="btn btn--on-dark btn--outline" href="/construction">See Construction Services</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {tours.length > 0 && <section class="section--tight" style="background: var(--cream-2);">
+    <div class="container stack">
+      <div class="center" style="max-width: 60ch;">
+        <span class="eyebrow">Featured Tours</span>
+        <h2>A Few Ways to See the Coast</h2>
+      </div>
+      <div class="card-grid card-grid--3">
+        {tours.map((t) => (
+          <ContentCard
+            href={`/tourism/${t.data.slug}`}
+            image={t.data.heroImage}
+            meta={t.data.duration}
+            title={t.data.title}
+            excerpt={t.data.excerpt}
+            placeholder={t.data.placeholder}
+          />
+        ))}
+      </div>
+      <div class="center"><a class="btn btn--outline" href="/tourism">View All Tours</a></div>
+    </div>
+  </section>}
+
+  {projects.length > 0 && <section class="section--tight">
+    <div class="container stack">
+      <div class="center" style="max-width: 60ch;">
+        <span class="eyebrow">Featured Projects</span>
+        <h2>Recent Construction Work</h2>
+      </div>
+      <div class="card-grid card-grid--3">
+        {projects.map((p) => (
+          <ContentCard
+            href={`/construction/${p.data.slug}`}
+            image={p.data.heroImage}
+            meta={`${p.data.location} · ${p.data.year}`}
+            title={p.data.title}
+            excerpt={p.data.excerpt}
+            placeholder={p.data.placeholder}
+          />
+        ))}
+      </div>
+      <div class="center"><a class="btn btn--outline" href="/construction">View All Projects</a></div>
+    </div>
+  </section>}
+
+  <section class="section--tight">
+    <div class="container">
+      <div class="trust-strip">
+        <div class="trust-item"><Icon name="check" style="width:18px;height:18px;color:#b99a5b;" /> Direct booking, no agents</div>
+        <div class="trust-item"><Icon name="check" style="width:18px;height:18px;color:#b99a5b;" /> Hilltop privacy, 5 min from Jungle Beach</div>
+        <div class="trust-item"><Icon name="check" style="width:18px;height:18px;color:#b99a5b;" /> Local tours and builds, one group</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="cta-band">
+      <h2>Ready to Plan Your Stay?</h2>
+      <p class="lead">Message us on WhatsApp for rates, availability, tours or a construction quote — we reply directly, no booking agents involved.</p>
+      <div class="cta-actions">
+        <a class="btn btn--primary" href={waLink(settings.whatsapp, 'Hi, I would like to know more about Access Green.')} target="_blank" rel="noopener noreferrer">
+          Chat on WhatsApp
+        </a>
+        <a class="btn btn--on-dark btn--outline" href="/contact">Contact Page</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

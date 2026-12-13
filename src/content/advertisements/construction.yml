@@ -1,0 +1,24 @@
+heading: "Offers & Local Opportunities"
+intro: "Promotions and notices shared with our guests and community."
+title: "Construction & Careers"
+items:
+  - image:
+      src: "/uploads/advertisements/promo-06.jpg"
+      alt: "Kasun Construction Team recruitment and services advertisement"
+    caption: "Kasun Construction Team · recruitment"
+  - image:
+      src: "/uploads/advertisements/promo-07.jpg"
+      alt: "Kasun Construction Team recruitment and services advertisement"
+    caption: "Kasun Construction Team · recruitment"
+  - image:
+      src: "/uploads/advertisements/promo-08.jpg"
+      alt: "Kasun Construction Team hiring advertisement"
+    caption: "Kasun Construction Team · hiring"
+  - image:
+      src: "/uploads/advertisements/promo-09.jpg"
+      alt: "Kasun Construction Team hiring and services advertisement"
+    caption: "Kasun Construction Team · services & jobs"
+  - image:
+      src: "/uploads/advertisements/promo-10.jpg"
+      alt: "Kasun Construction Team hiring advertisement"
+    caption: "Kasun Construction Team · recruitment"

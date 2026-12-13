@@ -1,0 +1,26 @@
+---
+import LiteYouTube from './LiteYouTube.astro';
+
+interface VideoItem { title: string; description: string; youtube?: string; }
+interface Props {
+  heading?: string;
+  items: VideoItem[];
+}
+const { heading = 'Watch', items } = Astro.props;
+---
+<section id="videos" class="section--tight">
+  <div class="container stack">
+    <h2 class="center">{heading}</h2>
+    <div class="video-grid">
+      {items.map((v) => (
+        <div class="video-block">
+          <LiteYouTube url={v.youtube ?? ''} title={v.title} />
+          <div class="video-block-body">
+            <h3 style="font-size: 1.1rem; margin-bottom: 0.2em;">{v.title}</h3>
+            <p>{v.description}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

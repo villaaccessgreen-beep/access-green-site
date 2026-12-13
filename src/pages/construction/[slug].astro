@@ -1,0 +1,80 @@
+---
+import { getEntry, getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LiteYouTube from '../../components/LiteYouTube.astro';
+import { waLink } from '../../lib/whatsapp';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects', ({ data }) => !data.draft && !data.placeholder);
+  return projects.map((p) => ({ params: { slug: p.data.slug }, props: { project: p } }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+const settings = (await getEntry('site', 'settings'))!.data;
+
+const categoryLabels: Record<string, string> = {
+  'new-build': 'New Build',
+  renovation: 'Renovation',
+  'villa-hotel': 'Villa / Boutique Hotel',
+  'interior-landscaping': 'Interior & Landscaping',
+  'project-management': 'Project Management',
+};
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'GeneralContractor',
+  name: 'Access Green Construction',
+  url: `${settings.domain}/construction/${project.data.slug}`,
+};
+---
+<BaseLayout
+  title={`${project.data.title} — Access Green Construction`}
+  description={project.data.excerpt}
+  path={`/construction/${project.data.slug}`}
+  image={project.data.heroImage.src}
+  jsonLd={jsonLd}
+>
+  <section class="hero hero--short">
+    <div class="hero-media">
+      <img src={project.data.heroImage.src} alt={project.data.heroImage.alt} fetchpriority="high" />
+    </div>
+    <div class="container hero-content">
+      {project.data.placeholder && <span class="badge badge--placeholder" style="margin-bottom: 0.8em;">Placeholder content</span>}
+      <span class="eyebrow">{categoryLabels[project.data.category]} · {project.data.location} · {project.data.year}</span>
+      <h1>{project.data.title}</h1>
+    </div>
+  </section>
+
+  <section>
+    <div class="container split split--2">
+      <div class="stack">
+        <div class="prose">
+          <Content />
+        </div>
+        {project.data.gallery.length > 0 && (
+          <div class="gallery-grid">
+            {project.data.gallery.map((g) => (
+              <figure><img src={g.src} alt={g.alt} loading="lazy" /></figure>
+            ))}
+          </div>
+        )}
+        {project.data.youtube && (
+          <div class="video-block" style="max-width: 560px;">
+            <LiteYouTube url={project.data.youtube} title={project.data.title} />
+          </div>
+        )}
+      </div>
+
+      <div class="form-card stack" style="align-self: start;">
+        <h3 style="margin-bottom: 0;">Like This Kind of Project?</h3>
+        <p class="lead" style="font-size: 0.95rem;">Get in touch for a quote on your own build or renovation.</p>
+        <a class="btn btn--whatsapp btn--block" href={waLink(settings.whatsapp, `Hi, I saw the ${project.data.title} project and would like to ask about something similar.`)} target="_blank" rel="noopener noreferrer">
+          Ask on WhatsApp
+        </a>
+        <a class="btn btn--outline btn--block" href="/construction#quote">Request a Quote</a>
+        <a class="btn btn--outline btn--block" href="/construction">← All Projects</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

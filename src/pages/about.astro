@@ -1,0 +1,52 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const settings = (await getEntry('site', 'settings'))!.data;
+const aboutEntry = (await getEntry('pages', 'about'))!;
+const { Content } = await render(aboutEntry);
+---
+<BaseLayout
+  title="About Access Green — Villa, Tourism & Construction in Galle"
+  description={aboutEntry.data.description}
+  path="/about"
+>
+  <section class="hero hero--short">
+    <div class="hero-media">
+      <img src="/uploads/villa/story.jpg" alt="Access Green, Galle" fetchpriority="high" />
+    </div>
+    <div class="container hero-content">
+      <span class="eyebrow">Our Story</span>
+      <h1>{aboutEntry.data.title}</h1>
+    </div>
+  </section>
+
+  <section>
+    <div class="container" style="max-width: 72ch;">
+      <span class="badge badge--placeholder" style="margin-bottom: 1rem;">Placeholder content</span>
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight" style="background: var(--cream-2);">
+    <div class="container card-grid card-grid--3">
+      <div class="content-card" style="padding: var(--space-3);">
+        <h3 style="font-size: 1.2rem;">Villa Access Green</h3>
+        <p>Private hilltop villas on Rumassala, five minutes from Jungle Beach.</p>
+        <a class="btn btn--outline btn--sm" href="/villa">Visit the Villa</a>
+      </div>
+      <div class="content-card" style="padding: var(--space-3);">
+        <h3 style="font-size: 1.2rem;">Tourism</h3>
+        <p>Guided tours and transfers around Galle and the south coast.</p>
+        <a class="btn btn--outline btn--sm" href="/tourism">See Tours</a>
+      </div>
+      <div class="content-card" style="padding: var(--space-3);">
+        <h3 style="font-size: 1.2rem;">Construction</h3>
+        <p>New builds, renovations and project management around Galle.</p>
+        <a class="btn btn--outline btn--sm" href="/construction">See Construction</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

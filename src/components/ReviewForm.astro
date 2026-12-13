@@ -1,0 +1,38 @@
+---
+---
+<details class="form-card" style="padding: var(--space-3);">
+  <summary style="cursor: pointer; font-weight: 700; font-family: var(--font-serif); font-size: 1.2rem;">
+    Write a Review
+  </summary>
+  <form class="stack" action="https://api.web3forms.com/submit" method="POST" data-form="review" style="margin-top: 1.2rem;">
+    <input type="hidden" name="access_key" value={import.meta.env.PUBLIC_WEB3FORMS_KEY ?? ''} />
+    <input type="hidden" name="subject" value="New guest review — Villa Access Green" />
+    <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" autocomplete="off" />
+
+    <div class="form-grid form-grid--2col">
+      <div class="field">
+        <label for="rv-name">Your name</label>
+        <input id="rv-name" name="name" type="text" required />
+      </div>
+      <div class="field">
+        <label for="rv-rating">Rating (1–5)</label>
+        <select id="rv-rating" name="rating" required>
+          <option value="5">5 — Excellent</option>
+          <option value="4">4 — Very good</option>
+          <option value="3">3 — Good</option>
+          <option value="2">2 — Fair</option>
+          <option value="1">1 — Poor</option>
+        </select>
+      </div>
+      <div class="field field--full">
+        <label for="rv-text">Your review</label>
+        <textarea id="rv-text" name="message" rows="4" required></textarea>
+      </div>
+    </div>
+    <p class="form-note">
+      Reviews are sent to us for approval and added manually to the site — they are not published automatically.
+    </p>
+    <button type="submit" class="btn btn--outline">Submit Review</button>
+    <p class="form-note" data-status></p>
+  </form>
+</details>

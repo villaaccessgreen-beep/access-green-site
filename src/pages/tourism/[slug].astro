@@ -1,0 +1,74 @@
+---
+import { getEntry, getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LiteYouTube from '../../components/LiteYouTube.astro';
+import { waLink } from '../../lib/whatsapp';
+
+export async function getStaticPaths() {
+  const tours = await getCollection('tours', ({ data }) => !data.draft && !data.placeholder);
+  return tours.map((t) => ({ params: { slug: t.data.slug }, props: { tour: t } }));
+}
+
+const { tour } = Astro.props;
+const { Content } = await render(tour);
+const settings = (await getEntry('site', 'settings'))!.data;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TouristTrip',
+  name: tour.data.title,
+  description: tour.data.excerpt,
+  touristType: 'Leisure',
+  url: `${settings.domain}/tourism/${tour.data.slug}`,
+};
+---
+<BaseLayout
+  title={`${tour.data.title} — Access Green Tourism`}
+  description={tour.data.excerpt}
+  path={`/tourism/${tour.data.slug}`}
+  image={tour.data.heroImage.src}
+  jsonLd={jsonLd}
+>
+  <section class="hero hero--short">
+    <div class="hero-media">
+      <img src={tour.data.heroImage.src} alt={tour.data.heroImage.alt} fetchpriority="high" />
+    </div>
+    <div class="container hero-content">
+      {tour.data.placeholder && <span class="badge badge--placeholder" style="margin-bottom: 0.8em;">Placeholder content</span>}
+      <h1>{tour.data.title}</h1>
+      <p class="lead">{tour.data.excerpt}</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container split split--2">
+      <div class="stack">
+        <div class="prose">
+          <Content />
+        </div>
+        {tour.data.gallery.length > 0 && (
+          <div class="gallery-grid">
+            {tour.data.gallery.map((g) => (
+              <figure><img src={g.src} alt={g.alt} loading="lazy" /></figure>
+            ))}
+          </div>
+        )}
+        {tour.data.youtube && (
+          <div class="video-block" style="max-width: 560px;">
+            <LiteYouTube url={tour.data.youtube} title={tour.data.title} />
+          </div>
+        )}
+      </div>
+
+      <div class="form-card stack" style="align-self: start;">
+        <h3 style="margin-bottom: 0;">Plan This Tour</h3>
+        <p class="lead" style="font-size: 0.95rem;">Duration: {tour.data.duration}</p>
+        <p class="lead" style="font-size: 0.95rem; margin-top: -1em;">{tour.data.priceText}</p>
+        <a class="btn btn--whatsapp btn--block" href={waLink(settings.whatsapp, `Hi, I would like to ask about the ${tour.data.title}.`)} target="_blank" rel="noopener noreferrer">
+          Inquire on WhatsApp
+        </a>
+        <a class="btn btn--outline btn--block" href="/tourism">← All Tours</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

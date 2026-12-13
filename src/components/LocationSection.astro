@@ -1,0 +1,38 @@
+---
+interface Nearby { place: string; distance: string; }
+interface Props {
+  heading: string;
+  intro: string;
+  lat: number;
+  lng: number;
+  directionsUrl: string;
+  nearby: Nearby[];
+}
+const { heading, intro, lat, lng, directionsUrl, nearby } = Astro.props;
+const mapSrc = `https://maps.google.com/maps?q=${lat},${lng}&z=15&output=embed`;
+---
+<section id="location">
+  <div class="container split split--2">
+    <div>
+      <h2>{heading}</h2>
+      <p class="lead">{intro}</p>
+      <ul class="nearby-list">
+        {nearby.map((n) => (
+          <li><span>{n.place}</span><span class="dist">{n.distance}</span></li>
+        ))}
+      </ul>
+      <a class="btn btn--primary" style="margin-top: 1.5rem;" href={directionsUrl} target="_blank" rel="noopener noreferrer">
+        Get Directions
+      </a>
+    </div>
+    <div class="map-frame">
+      <iframe
+        src={mapSrc}
+        title="Villa Access Green location map"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </div>
+</section>

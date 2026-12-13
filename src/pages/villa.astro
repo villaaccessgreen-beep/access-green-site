@@ -1,0 +1,120 @@
+---
+import { getEntry, getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import StaySection from '../components/StaySection.astro';
+import EscapesSection from '../components/EscapesSection.astro';
+import StorySplit from '../components/StorySplit.astro';
+import CouplesSection from '../components/CouplesSection.astro';
+import VideoSection from '../components/VideoSection.astro';
+import LocationSection from '../components/LocationSection.astro';
+import ReviewsSection from '../components/ReviewsSection.astro';
+import ReviewForm from '../components/ReviewForm.astro';
+
+const settings = (await getEntry('site', 'settings'))!.data;
+const hero = (await getEntry('villa', 'hero'))!.data.data;
+const stay = (await getEntry('villa', 'stay'))!.data.data;
+const escapes = (await getEntry('villa', 'escapes'))!.data.data;
+const story = (await getEntry('villa', 'story'))!.data.data;
+const couples = (await getEntry('villa', 'couples'))!.data.data;
+const videos = (await getEntry('villa', 'videos'))!.data.data;
+const location = (await getEntry('villa', 'location'))!.data.data;
+
+const reviews = ((await getCollection('reviews', ({ data }) => data.published)) ?? [])
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LodgingBusiness',
+  name: 'Villa Access Green',
+  description: 'Private one- and four-bedroom villas on Rumassala hilltop, Galle, 300m from Jungle Beach.',
+  url: `${settings.domain}/villa`,
+  telephone: settings.phone,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Rumassala',
+    addressLocality: 'Galle',
+    addressRegion: 'Southern Province',
+    addressCountry: 'LK',
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: location.lat, longitude: location.lng },
+  amenityFeature: stay.rooms.flatMap((r: any) => r.amenities).filter((v: string, i: number, a: string[]) => a.indexOf(v) === i).map((a: string) => ({
+    '@type': 'LocationFeatureSpecification', name: a, value: true,
+  })),
+};
+---
+<BaseLayout
+  title="Villa Access Green — Private Hilltop Villas, Rumassala, Galle"
+  description="Private one- and four-bedroom villas on Rumassala hilltop, Galle, 300m from Jungle Beach. Book direct on WhatsApp. Day, night, full-day and group stays available."
+  path="/villa"
+  image={hero.image.src}
+  jsonLd={jsonLd}
+>
+  <Hero
+    eyebrow={hero.eyebrow}
+    heading={hero.heading}
+    subtext={hero.subtext}
+    sinhalaLine={hero.sinhalaLine}
+    image={hero.image}
+    whatsapp={settings.whatsapp}
+    primaryButton={hero.primaryButton}
+    secondaryButton={hero.secondaryButton}
+  />
+
+  <StaySection heading={stay.heading} intro={stay.intro} rooms={stay.rooms} whatsapp={settings.whatsapp} />
+
+  <EscapesSection heading={escapes.heading} intro={escapes.intro} packages={escapes.packages} whatsapp={settings.whatsapp} />
+
+  <StorySplit
+    id="story"
+    label={story.label}
+    heading={story.heading}
+    paragraphs={story.paragraphs}
+    caption={story.caption}
+    image={story.image}
+  />
+
+  <CouplesSection
+    label={couples.label}
+    heading={couples.heading}
+    body={couples.body}
+    points={couples.points}
+    image={couples.image}
+    imageCaption={couples.imageCaption}
+    tags={couples.tags}
+  />
+
+  <VideoSection heading="Villa Highlights" items={videos.items} />
+
+  <LocationSection
+    heading={location.heading}
+    intro={location.intro}
+    lat={location.lat}
+    lng={location.lng}
+    directionsUrl={location.directionsUrl}
+    nearby={location.nearby}
+  />
+
+  <ReviewsSection reviews={reviews.map((r) => r.data)} ratingBadges={settings.ratingBadges} />
+
+  <section class="section--tight">
+    <div class="container" style="max-width: 640px;">
+      <ReviewForm />
+    </div>
+  </section>
+
+  <section>
+    <div class="cta-band" id="book">
+      <h2>Book Villa Access Green</h2>
+      <p class="lead">Message us directly on WhatsApp with your dates — we'll confirm availability and rates right away.</p>
+      <div class="cta-actions">
+        <a class="btn btn--primary" href={`https://wa.me/${settings.whatsapp}?text=${encodeURIComponent('Hi, I would like to book Villa Access Green. Please share availability and rates.')}`} target="_blank" rel="noopener noreferrer">
+          Book on WhatsApp
+        </a>
+        <a class="btn btn--on-dark btn--outline" href={`tel:${settings.phone.replace(/[^\d+]/g, '')}`}>
+          Call {settings.phone}
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

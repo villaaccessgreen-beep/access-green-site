@@ -1,0 +1,50 @@
+---
+import { emText } from '../lib/richtext';
+import { waLink } from '../lib/whatsapp';
+
+interface Props {
+  eyebrow?: string;
+  heading: string;
+  subtext?: string;
+  sinhalaLine?: string;
+  image: { src: string; alt: string };
+  whatsapp: string;
+  primaryButton?: { label: string; whatsappMessage?: string; href?: string };
+  secondaryButton?: { label: string; whatsappMessage?: string; href?: string };
+  short?: boolean;
+}
+const { eyebrow, heading, subtext, sinhalaLine, image, whatsapp, primaryButton, secondaryButton, short } = Astro.props;
+---
+<section class={`hero ${short ? 'hero--short' : ''}`}>
+  <div class="hero-media">
+    <img src={image.src} alt={image.alt} fetchpriority="high" />
+  </div>
+  <div class="container hero-content">
+    {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+    <h1 set:html={emText(heading)} />
+    {subtext && <p class="lead">{subtext}</p>}
+    {sinhalaLine && <p class="hero-sinhala" lang="si">{sinhalaLine}</p>}
+    <div class="hero-actions">
+      {primaryButton && (
+        <a
+          class="btn btn--primary"
+          href={primaryButton.href ?? waLink(whatsapp, primaryButton.whatsappMessage)}
+          target={primaryButton.href ? undefined : '_blank'}
+          rel={primaryButton.href ? undefined : 'noopener noreferrer'}
+        >
+          {primaryButton.label}
+        </a>
+      )}
+      {secondaryButton && (
+        <a
+          class="btn btn--on-dark btn--outline"
+          href={secondaryButton.href ?? waLink(whatsapp, secondaryButton.whatsappMessage)}
+          target={secondaryButton.href ? undefined : '_blank'}
+          rel={secondaryButton.href ? undefined : 'noopener noreferrer'}
+        >
+          {secondaryButton.label}
+        </a>
+      )}
+    </div>
+  </div>
+</section>

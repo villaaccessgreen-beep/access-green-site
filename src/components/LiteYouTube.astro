@@ -1,0 +1,58 @@
+---
+// Minimal click-to-load YouTube embed (no iframe / no YT JS until clicked).
+interface Props {
+  url: string;
+  title: string;
+}
+const { url, title } = Astro.props;
+
+function getVideoId(u: string): string | null {
+  try {
+    const parsed = new URL(u);
+    if (parsed.hostname.includes('youtu.be')) return parsed.pathname.slice(1);
+    if (parsed.searchParams.get('v')) return parsed.searchParams.get('v');
+    const match = parsed.pathname.match(/\/embed\/([^/?]+)/);
+    if (match) return match[1];
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+const videoId = url ? getVideoId(url) : null;
+const thumb = videoId ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg` : null;
+---
+{videoId ? (
+  <div class="video-frame lite-youtube" data-id={videoId} data-title={title} role="button" tabindex="0" aria-label={`Play video: ${title}`}>
+    <img src={thumb} alt={title} loading="lazy" width="480" height="360" />
+    <span class="play-btn"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="#16241c"><path d="M8 5v14l11-7z"/></svg></span></span>
+  </div>
+) : (
+  <div class="video-frame">
+    <div class="video-empty">Video not added yet — paste a YouTube link in the CMS.</div>
+  </div>
+)}
+
+<script>
+  function initLiteYoutube(el: Element) {
+    const activate = () => {
+      const id = el.getAttribute('data-id');
+      const title = el.getAttribute('data-title') || 'YouTube video';
+      const iframe = document.createElement('iframe');
+      iframe.setAttribute('src', `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`);
+      iframe.setAttribute('title', title);
+      iframe.setAttribute('frameborder', '0');
+      iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+      iframe.setAttribute('allowfullscreen', 'true');
+      iframe.style.width = '100%';
+      iframe.style.height = '100%';
+      iframe.style.border = '0';
+      el.replaceChildren(iframe);
+    };
+    el.addEventListener('click', activate, { once: true });
+    el.addEventListener('keydown', (e) => {
+      if ((e as KeyboardEvent).key === 'Enter' || (e as KeyboardEvent).key === ' ') activate();
+    }, { once: true });
+  }
+  document.querySelectorAll('.lite-youtube').forEach(initLiteYoutube);
+</script>

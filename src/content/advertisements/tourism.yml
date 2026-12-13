@@ -1,0 +1,24 @@
+heading: "Offers & Local Opportunities"
+intro: "Promotions and notices shared with our guests and community."
+title: "Villa & Tourism"
+items:
+  - image:
+      src: "/uploads/advertisements/promo-01.jpg"
+      alt: "Villa Access Green, Jungle Kitchen Restaurant and local travel promotion"
+    caption: "Villa, restaurant & travel promotion"
+  - image:
+      src: "/uploads/advertisements/promo-02.jpg"
+      alt: "Villa Access Green and local leisure packages promotion"
+    caption: "Villa & leisure packages"
+  - image:
+      src: "/uploads/advertisements/promo-03.jpg"
+      alt: "Villa Access Green and Jungle Kitchen Restaurant promotion"
+    caption: "Villa & restaurant promotion"
+  - image:
+      src: "/uploads/advertisements/promo-04.jpg"
+      alt: "Villa Access Green, Jungle Kitchen Restaurant and travel offers"
+    caption: "Villa, dining & travel offers"
+  - image:
+      src: "/uploads/advertisements/promo-05.jpg"
+      alt: "Villa Access Green, dining and Kasun Travel and Tours promotion"
+    caption: "Villa, dining & local tours"

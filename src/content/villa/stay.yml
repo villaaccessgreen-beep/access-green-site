@@ -1,0 +1,39 @@
+section: stay
+data:
+  heading: "Choose Your Green World"
+  intro: "Two villa configurations, both fully self-contained with an open kitchen, attached bathroom and private garden access."
+  rooms:
+    - name: "One-Bedroom Villa"
+      tagline: "For Two"
+      description: "A hideaway built for two — private, quiet, and wrapped in garden on every side."
+      amenities:
+        - "SLT Fiber WiFi"
+        - "Air Conditioning"
+        - "Hot Water"
+        - "PEO TV"
+        - "JBL Speaker"
+        - "Mini-Bar Fridge"
+        - "Fish Tank"
+        - "Landscaped Garden"
+      image:
+        src: "/uploads/villa/one-bedroom.jpg"
+        alt: "One-bedroom villa interior at Villa Access Green"
+      ctaLabel: "Message for rates & availability"
+      whatsappMessage: "Hi, I'd like to ask about the One-Bedroom Villa (for two) — rates and availability please."
+    - name: "Four-Bedroom Villa"
+      tagline: "For Family & Friends"
+      description: "Space for the whole group, without giving up an inch of the privacy Access Green is known for."
+      amenities:
+        - "SLT Fiber WiFi"
+        - "Air Conditioning"
+        - "Open Kitchen"
+        - "PEO TV"
+        - "JBL Speaker"
+        - "Mini-Bar Fridge"
+        - "Attached Bathrooms"
+        - "Landscaped Garden"
+      image:
+        src: "/uploads/villa/four-bedroom.jpg"
+        alt: "Four-bedroom villa at Villa Access Green"
+      ctaLabel: "Message for rates & availability"
+      whatsappMessage: "Hi, I'd like to ask about the Four-Bedroom Villa (for family & friends) — rates and availability please."

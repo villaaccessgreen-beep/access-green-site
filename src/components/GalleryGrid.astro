@@ -1,0 +1,25 @@
+---
+interface Item { group: string; image: { src: string; alt: string }; }
+interface Props {
+  items: Item[];
+  groupOrder?: string[];
+}
+const { items, groupOrder } = Astro.props;
+
+const groups = [...new Set(items.map((i) => i.group))];
+const ordered = groupOrder ? groupOrder.filter((g) => groups.includes(g)) : groups;
+---
+<div class="stack stack--lg" id="gallery-grids">
+  {ordered.map((group) => (
+    <div class="gallery-group" data-group={group}>
+      <h3 class="gallery-group-heading">{group}</h3>
+      <div class="gallery-grid">
+        {items.filter((i) => i.group === group).map((i) => (
+          <figure>
+            <img src={i.image.src} alt={i.image.alt} loading="lazy" />
+          </figure>
+        ))}
+      </div>
+    </div>
+  ))}
+</div>

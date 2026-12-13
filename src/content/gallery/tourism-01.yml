@@ -1,0 +1,6 @@
+group: "Tourism"
+category: tourism
+order: 34
+image:
+  src: "/uploads/gallery/tourism-01.jpg"
+  alt: "Tourism photo 1"

@@ -1,0 +1,24 @@
+section: location
+data:
+  heading: "On Top of Rumassala"
+  intro: "Close enough to reach everything in Galle, high enough to hear none of it."
+  lat: 6.0162766
+  lng: 80.2410883
+  directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=6.0162766,80.2410883"
+  nearby:
+    - place: "Jungle Beach"
+      distance: "300 m"
+    - place: "Unawatuna Beach (Jungle Rd)"
+      distance: "1 km"
+    - place: "Unawatuna Beach (Main Rd)"
+      distance: "2.7 km"
+    - place: "Thalpe Beach"
+      distance: "4 km"
+    - place: "Galle Fort"
+      distance: "5 km"
+    - place: "Galle City"
+      distance: "5 km"
+    - place: "Koggala Lake"
+      distance: "5 km"
+    - place: "Galle–Matara Main Road"
+      distance: "1.5 km"

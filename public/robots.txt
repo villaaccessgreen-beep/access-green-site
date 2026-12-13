@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://villaaccessgreen.com/sitemap-index.xml

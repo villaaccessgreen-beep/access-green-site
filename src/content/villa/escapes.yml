@@ -1,0 +1,33 @@
+section: escapes
+data:
+  heading: "Day, Night, or a Full Day Away"
+  intro: "Short on time but need to disappear for a while? Access Green is available by the day, the night, or the full 24 hours."
+  packages:
+    - name: "Couple Day-Out"
+      timing: "9:30 AM – 5:00 PM"
+      priceText: "Contact for rates"
+      image:
+        src: "/uploads/villa/packages/day-out.jpg"
+        alt: "Couple day-out package at Villa Access Green"
+      whatsappMessage: "Hi, I'd like to ask about the Couple Day-Out package (9:30 AM – 5:00 PM)."
+    - name: "Couple Night-Out"
+      timing: "6:00 PM – 9:00 AM"
+      priceText: "Contact for rates"
+      image:
+        src: "/uploads/villa/packages/night-out.jpg"
+        alt: "Couple night-out package at Villa Access Green"
+      whatsappMessage: "Hi, I'd like to ask about the Couple Night-Out package (6:00 PM – 9:00 AM)."
+    - name: "Full-Day Package"
+      timing: "9:30 AM – 9:00 AM (+1 day)"
+      priceText: "Contact for rates"
+      image:
+        src: "/uploads/villa/packages/full-day.jpg"
+        alt: "Full-day package at Villa Access Green"
+      whatsappMessage: "Hi, I'd like to ask about the Full-Day Package (9:30 AM – 9:00 AM, +1 day)."
+    - name: "Group Package"
+      timing: "Custom timing"
+      priceText: "Contact for rates"
+      image:
+        src: "/uploads/villa/packages/group.jpg"
+        alt: "Group package at Villa Access Green"
+      whatsappMessage: "Hi, I'd like to ask about the Group Package — custom timing."

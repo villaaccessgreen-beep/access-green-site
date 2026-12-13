@@ -1,0 +1,25 @@
+---
+// Placeholder route reserving the Sinhala (si) language structure for a future translation.
+// See README "Adding the Sinhala version" for how to build this out.
+import { getEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const settings = (await getEntry('site', 'settings'))!.data;
+---
+<BaseLayout
+  title="සිංහල — Access Green"
+  description="සිංහල අනුවාදය ළඟදීම."
+  path="/si"
+  noindex
+>
+  <section class="hero hero--short">
+    <div class="hero-media">
+      <img src="/uploads/villa/hero.jpg" alt="Access Green" />
+    </div>
+    <div class="container hero-content">
+      <h1 lang="si">සිංහල අනුවාදය ළඟදීම</h1>
+      <p class="lead" lang="si">{settings.sinhalaTagline}</p>
+      <p class="lead"><a href="/" style="text-decoration:underline;">Continue in English →</a></p>
+    </div>
+  </section>
+</BaseLayout>

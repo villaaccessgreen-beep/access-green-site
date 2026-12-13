@@ -1,0 +1,68 @@
+---
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Icon from '../components/Icon.astro';
+import { waLink, telLink } from '../lib/whatsapp';
+
+const settings = (await getEntry('site', 'settings'))!.data;
+const mapSrc = `https://maps.google.com/maps?q=6.0162766,80.2410883&z=14&output=embed`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: 'Access Green',
+  telephone: settings.phone,
+  email: settings.email,
+  address: { '@type': 'PostalAddress', addressLocality: 'Galle', addressRegion: 'Southern Province', addressCountry: 'LK' },
+};
+---
+<BaseLayout
+  title="Contact Access Green — Galle, Sri Lanka"
+  description="Get in touch with Access Green by WhatsApp, phone or email for villa bookings, tours or construction enquiries."
+  path="/contact"
+  jsonLd={jsonLd}
+>
+  <section class="hero hero--short">
+    <div class="hero-media">
+      <img src="/uploads/villa/couples.jpg" alt="Contact Access Green" fetchpriority="high" />
+    </div>
+    <div class="container hero-content">
+      <h1>Get in Touch</h1>
+      <p class="lead">WhatsApp is the fastest way to reach us — or use the form and we'll reply by email.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container split split--2">
+      <div class="stack">
+        <div class="card-grid">
+          <a class="content-card" style="padding: var(--space-3); flex-direction: row; align-items: center; gap: 1rem; text-decoration:none; color:inherit;"
+             href={waLink(settings.whatsapp, 'Hi, I would like to get in touch with Access Green.')} target="_blank" rel="noopener noreferrer">
+            <Icon name="whatsapp" style="width:28px;height:28px;color:#25d366;flex-shrink:0;" />
+            <div><strong>WhatsApp</strong><br/>+{settings.whatsapp}</div>
+          </a>
+          <a class="content-card" style="padding: var(--space-3); flex-direction: row; align-items: center; gap: 1rem; text-decoration:none; color:inherit;"
+             href={telLink(settings.phone)}>
+            <Icon name="phone" style="width:28px;height:28px;color:#b99a5b;flex-shrink:0;" />
+            <div><strong>Phone</strong><br/>{settings.phone}</div>
+          </a>
+          <a class="content-card" style="padding: var(--space-3); flex-direction: row; align-items: center; gap: 1rem; text-decoration:none; color:inherit;"
+             href={`mailto:${settings.email}`}>
+            <Icon name="mail" style="width:28px;height:28px;color:#b99a5b;flex-shrink:0;" />
+            <div><strong>Email</strong><br/>{settings.email}</div>
+          </a>
+          <div class="content-card" style="padding: var(--space-3); flex-direction: row; align-items: center; gap: 1rem;">
+            <Icon name="pin" style="width:28px;height:28px;color:#b99a5b;flex-shrink:0;" />
+            <div><strong>Address</strong><br/>{settings.address}</div>
+          </div>
+        </div>
+        <div class="map-frame">
+          <iframe src={mapSrc} title="Access Green location map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+      </div>
+
+      <ContactForm />
+    </div>
+  </section>
+</BaseLayout>

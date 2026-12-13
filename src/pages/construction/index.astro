@@ -1,0 +1,134 @@
+---
+import { getEntry, getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import ContentCard from '../../components/ContentCard.astro';
+import Icon from '../../components/Icon.astro';
+import QuoteForm from '../../components/QuoteForm.astro';
+import AdvertisementSection from '../../components/AdvertisementSection.astro';
+
+const settings = (await getEntry('site', 'settings'))!.data;
+const projects = (await getCollection('projects', ({ data }) => !data.draft && !data.placeholder)).sort((a, b) => a.data.order - b.data.order);
+const services = (await getCollection('services', ({ data }) => data.group === 'construction' && !data.placeholder)).sort((a, b) => a.data.order - b.data.order);
+const advertisements = (await getEntry('advertisements', 'construction'))!.data;
+const roles = [
+  'Electricians', 'Plumbers', 'Masons', 'Tilers', 'Painters', 'Welders',
+  'General labourers', 'Chefs', 'Cleaners', 'Bartenders',
+  'Housekeepers', 'Hotel and villa maintenance team', 'Reception staff',
+  'Cashiers', 'Management', 'Accountants', 'Engineers', 'Site supervisors',
+  'HR managers', 'Drivers',
+];
+const benefits = ['Food', 'Accommodation', 'Insurance', 'Transport', 'EPF / ETF'];
+const officePhoneLink = 'tel:+94912251939';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'GeneralContractor',
+  name: 'Access Green Construction',
+  url: `${settings.domain}/construction`,
+  telephone: settings.phone,
+  address: { '@type': 'PostalAddress', addressLocality: 'Galle', addressRegion: 'Southern Province', addressCountry: 'LK' },
+};
+---
+<BaseLayout
+  title="Construction Services — Access Green, Galle"
+  description="New builds, renovations, boutique villa/hotel construction, interior & landscaping and project management, based in Galle, Sri Lanka."
+  path="/construction"
+  jsonLd={jsonLd}
+>
+  <Hero
+    eyebrow="Access Green · Construction"
+    heading="Kasun Construction Team, {em}Unawatuna · Galle{/em}"
+    subtext="Kasun Construction Team in Unawatuna, Galle advertises electrical, plumbing, masonry, finishing, solar and hot-water systems, hotel and villa maintenance, pool construction and landscaping."
+    image={{ src: '/uploads/advertisements/promo-06.jpg', alt: 'Kasun Construction Team services and recruitment poster' }}
+    whatsapp={settings.whatsapp}
+    primaryButton={{ label: 'Request a Quote', href: '#quote' }}
+    short
+  />
+
+  <section id="services">
+    <div class="container stack">
+      <div class="center" style="max-width: 60ch;">
+        <h2>Construction Services</h2>
+        <p class="lead center">These services are listed in the supplied Kasun Construction Team promotions.</p>
+      </div>
+      <div class="card-grid card-grid--3">
+        {services.map((s) => (
+          <div class="pillar-card" style="min-height:220px;">
+            <Icon name={s.data.icon} style="width:28px;height:28px;color:#b99a5b;" />
+            <h3 style="font-size: 1.2rem;">{s.data.title}</h3>
+            <p>{s.data.summary}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {projects.length > 0 && (
+    <section id="portfolio">
+      <div class="container stack">
+        <div class="center" style="max-width: 60ch;">
+          <h2>Project Portfolio</h2>
+        </div>
+        <div class="card-grid card-grid--3" id="project-grid">
+          {projects.map((p) => (
+            <ContentCard
+              href={`/construction/${p.data.slug}`}
+              image={p.data.heroImage}
+              meta={`${p.data.location} · ${p.data.year}`}
+              title={p.data.title}
+              excerpt={p.data.excerpt}
+              placeholder={false}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section id="careers" class="section--tight" style="background: var(--cream-2);">
+    <div class="container stack">
+      <div class="center" style="max-width: 60ch;">
+        <h2>Careers with Kasun Construction Team</h2>
+        <p class="lead center">The supplied hiring posters list the roles below. Contact the team to check current openings and training requirements.</p>
+      </div>
+      <div class="split split--2">
+        <div class="form-card stack">
+          <h3>Roles listed</h3>
+          <ul class="amenity-list">
+            {roles.map((role) => <li>{role}</li>)}
+          </ul>
+        </div>
+        <div class="form-card stack">
+          <h3>Benefits listed</h3>
+          <ul class="amenity-list">
+            {benefits.map((benefit) => <li>{benefit}</li>)}
+          </ul>
+          <p>Kasun Construction Team is listed in Unawatuna, Galle.</p>
+          <a class="btn btn--whatsapp" href={`https://wa.me/${settings.whatsapp}?text=${encodeURIComponent('Hi, I am interested in current vacancies with Kasun Construction Team.')}`} target="_blank" rel="noopener noreferrer">
+            Ask about current vacancies
+          </a>
+          <a href={officePhoneLink}>Office: +94 91 225 1939</a>
+          <a href={`tel:${settings.phone.replace(/[^\d+]/g, '')}`}>Contact: {settings.phone}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <AdvertisementSection
+    heading={advertisements.heading}
+    intro={advertisements.intro}
+    title={advertisements.title}
+    items={advertisements.items}
+  />
+
+  <section id="quote" class="section--tight">
+    <div class="container" style="max-width: 760px;">
+      <div class="center" style="max-width: 60ch; margin-bottom: var(--space-3);">
+        <h2>Request a Quote</h2>
+        <p class="lead center">Tell us about the project and we'll get back to you with next steps.</p>
+      </div>
+      <QuoteForm />
+    </div>
+  </section>
+</BaseLayout>

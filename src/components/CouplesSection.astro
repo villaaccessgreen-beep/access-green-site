@@ -1,0 +1,40 @@
+---
+interface Point { title: string; text: string; }
+interface Props {
+  label: string;
+  heading: string;
+  body: string;
+  points: Point[];
+  image: { src: string; alt: string };
+  imageCaption: string;
+  tags: string[];
+}
+const { label, heading, body, points, image, imageCaption, tags } = Astro.props;
+---
+<section id="couples" class="section--dark">
+  <div class="container split split--2">
+    <div>
+      <span class="eyebrow">{label}</span>
+      <h2>{heading}</h2>
+      <p class="lead">{body}</p>
+      <div class="point-list">
+        {points.map((pt, i) => (
+          <div class="point">
+            <span class="point-dot">{i + 1}</span>
+            <div>
+              <h4>{pt.title}</h4>
+              <p>{pt.text}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="split-media">
+      <img src={image.src} alt={image.alt} loading="lazy" />
+      <p class="split-caption" style="color: rgba(250,246,238,0.65);">{imageCaption}</p>
+      <div class="tag-row">
+        {tags.map((t) => <span class="tag-pill">{t}</span>)}
+      </div>
+    </div>
+  </div>
+</section>

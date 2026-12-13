@@ -1,0 +1,27 @@
+---
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { waLink } from '../lib/whatsapp';
+
+const settings = (await getEntry('site', 'settings'))!.data;
+---
+<BaseLayout
+  title="Page Not Found — Access Green"
+  description="The page you're looking for could not be found."
+  path="/404"
+  noindex
+>
+  <section class="section--dark" style="min-height: 70vh; display: flex; align-items: center;">
+    <div class="container center stack">
+      <span class="eyebrow">404</span>
+      <h1>This path doesn't lead anywhere</h1>
+      <p class="lead center">The page you're looking for may have moved. Try the homepage, or message us directly if you were trying to find something specific.</p>
+      <div class="cta-actions">
+        <a class="btn btn--primary" href="/">Back to Home</a>
+        <a class="btn btn--on-dark btn--outline" href={waLink(settings.whatsapp, 'Hi, I was looking for something on your website and ended up on a broken link.')} target="_blank" rel="noopener noreferrer">
+          Message Us
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,6 @@
+group: "Inside the Villa"
+category: villa
+order: 1
+image:
+  src: "/uploads/gallery/inside-01.jpg"
+  alt: "Inside the Villa photo 1"

@@ -1,0 +1,74 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const allImages = (await getCollection('gallery')).sort((a, b) => a.data.order - b.data.order);
+
+const categories: { key: 'villa' | 'tourism' | 'construction' | 'all'; label: string }[] = [
+  { key: 'all', label: 'All' },
+  { key: 'villa', label: 'Villa' },
+  { key: 'tourism', label: 'Tourism' },
+  { key: 'construction', label: 'Construction' },
+];
+
+const groupOrder = ['Inside the Villa', 'The Grounds', 'The View', 'Nearby Rumassala', 'Villa Highlights', 'Tourism', 'Construction'];
+const groups = groupOrder.filter((g) => allImages.some((i) => i.data.group === g));
+---
+<BaseLayout
+  title="Gallery — Access Green"
+  description="Photos of Villa Access Green, our tourism experiences and our construction projects around Galle, Sri Lanka."
+  path="/gallery"
+>
+  <section class="hero hero--short">
+    <div class="hero-media">
+      <img src="/uploads/villa/hero.jpg" alt="Access Green gallery" fetchpriority="high" />
+    </div>
+    <div class="container hero-content">
+      <h1>Gallery</h1>
+      <p class="lead">A look at the villa, our tours, and recent construction work.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="filter-row" id="gallery-filters">
+        {categories.map((c, i) => (
+          <button class={`filter-btn ${i === 0 ? 'is-active' : ''}`} data-filter={c.key}>{c.label}</button>
+        ))}
+      </div>
+
+      <div class="stack stack--lg">
+        {groups.map((group) => {
+          const items = allImages.filter((i) => i.data.group === group);
+          const category = items[0]?.data.category ?? 'villa';
+          return (
+            <div class="gallery-group" data-category={category}>
+              <h3 class="gallery-group-heading">{group}</h3>
+              <div class="gallery-grid">
+                {items.map((i) => (
+                  <figure><img src={i.data.image.src} alt={i.data.image.alt} loading="lazy" /></figure>
+                ))}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const buttons = document.querySelectorAll('#gallery-filters .filter-btn');
+  const groups = document.querySelectorAll('.gallery-group');
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      buttons.forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      const filter = btn.getAttribute('data-filter');
+      groups.forEach((g) => {
+        const show = filter === 'all' || g.getAttribute('data-category') === filter;
+        (g as HTMLElement).style.display = show ? '' : 'none';
+      });
+    });
+  });
+</script>

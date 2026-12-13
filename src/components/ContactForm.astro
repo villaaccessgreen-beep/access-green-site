@@ -1,0 +1,43 @@
+---
+interface Props {
+  subject?: string;
+}
+const { subject = 'New contact form submission — Access Green' } = Astro.props;
+---
+<form class="form-card stack" action="https://api.web3forms.com/submit" method="POST" data-form="contact">
+  <input type="hidden" name="access_key" value={import.meta.env.PUBLIC_WEB3FORMS_KEY ?? ''} />
+  <input type="hidden" name="subject" value={subject} />
+  <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" autocomplete="off" />
+
+  <div class="form-grid form-grid--2col">
+    <div class="field">
+      <label for="name">Full name</label>
+      <input id="name" name="name" type="text" required />
+    </div>
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" required />
+    </div>
+    <div class="field">
+      <label for="phone">Phone / WhatsApp</label>
+      <input id="phone" name="phone" type="tel" />
+    </div>
+    <div class="field">
+      <label for="subjectLine">Subject</label>
+      <input id="subjectLine" name="topic" type="text" placeholder="Booking, tour, construction enquiry…" />
+    </div>
+    <div class="field field--full">
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="5" required></textarea>
+    </div>
+  </div>
+
+  <button type="submit" class="btn btn--primary">Send Message</button>
+  <p class="form-note" data-status></p>
+
+  {!import.meta.env.PUBLIC_WEB3FORMS_KEY && (
+    <p class="form-note" style="color:#a4440c;">
+      Web3Forms access key is not set yet — set PUBLIC_WEB3FORMS_KEY so this form can send. See the README.
+    </p>
+  )}
+</form>

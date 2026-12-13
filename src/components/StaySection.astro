@@ -1,0 +1,49 @@
+---
+import { waLink } from '../lib/whatsapp';
+
+interface Room {
+  name: string;
+  tagline: string;
+  description: string;
+  amenities: string[];
+  image: { src: string; alt: string };
+  ctaLabel: string;
+  whatsappMessage: string;
+}
+interface Props {
+  heading: string;
+  intro: string;
+  rooms: Room[];
+  whatsapp: string;
+}
+const { heading, intro, rooms, whatsapp } = Astro.props;
+---
+<section id="stay">
+  <div class="container stack stack--lg">
+    <div class="center" style="max-width: 60ch;">
+      <h2>{heading}</h2>
+      <p class="lead center">{intro}</p>
+    </div>
+
+    <div class="stack stack--lg">
+      {rooms.map((room, i) => (
+        <div class={`room-panel ${i % 2 === 1 ? 'is-reverse' : ''}`}>
+          <div class="room-panel-media">
+            <img src={room.image.src} alt={room.image.alt} loading="lazy" />
+          </div>
+          <div class="room-panel-body">
+            <span class="tagline">{room.tagline}</span>
+            <h3>{room.name}</h3>
+            <p>{room.description}</p>
+            <ul class="amenity-list">
+              {room.amenities.map((a) => <li>{a}</li>)}
+            </ul>
+            <a class="btn btn--whatsapp" href={waLink(whatsapp, room.whatsappMessage)} target="_blank" rel="noopener noreferrer">
+              {room.ctaLabel}
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

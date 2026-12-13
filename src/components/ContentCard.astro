@@ -1,0 +1,24 @@
+---
+interface Props {
+  href: string;
+  image: { src: string; alt: string };
+  meta?: string;
+  title: string;
+  excerpt: string;
+  placeholder?: boolean;
+  ctaLabel?: string;
+}
+const { href, image, meta, title, excerpt, placeholder, ctaLabel = 'View details' } = Astro.props;
+---
+<a href={href} class="content-card" style="text-decoration:none; color:inherit;">
+  <div class="content-card-media">
+    <img src={image.src} alt={image.alt} loading="lazy" />
+  </div>
+  <div class="content-card-body">
+    {placeholder && <span class="badge badge--placeholder">Placeholder</span>}
+    {meta && <span class="meta">{meta}</span>}
+    <h3 style="font-size: 1.25rem; margin-bottom: 0;">{title}</h3>
+    <p>{excerpt}</p>
+    <span class="btn btn--outline btn--sm">{ctaLabel}</span>
+  </div>
+</a>

@@ -1,0 +1,12 @@
+section: story
+data:
+  label: "The Story"
+  heading: "Access — because the gate is the only thing between you and a jungle nobody else can reach."
+  paragraphs:
+    - "At the very top of Rumassala, above the rooftops of Galle and the bend of the coast, the jungle closes in around a single quiet gate. Beyond it: a beautifully landscaped garden, birdsong instead of traffic, and a villa built for total privacy."
+    - "Villa Access Green was built on one idea — that a holiday should feel like it belongs to no one else. No shared verandas, no passing guests, no schedule but your own. Just green, in every direction, and the comforts of home laid quietly on top of it."
+    - "Whether you're here for one night or a lazy week, the hill keeps its promise: what happens on this side of the gate stays entirely yours."
+  caption: "Rumassala Hilltop — Galle, Southern Province — 5km from Galle Fort"
+  image:
+    src: "/uploads/villa/story.jpg"
+    alt: "The private gate and jungle garden at Villa Access Green"

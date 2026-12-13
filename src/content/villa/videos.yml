@@ -1,0 +1,9 @@
+section: videos
+data:
+  items:
+    - title: "Villa Highlights"
+      description: "See the layout, garden setting and atmosphere around the villa."
+      youtube: ""
+    - title: "Private"
+      description: "A new look at the property."
+      youtube: ""

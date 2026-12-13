@@ -1,0 +1,37 @@
+---
+interface Item {
+  image: { src: string; alt: string };
+  caption: string;
+}
+
+interface Props {
+  heading: string;
+  intro: string;
+  title: string;
+  items: Item[];
+}
+
+const { heading, intro, title, items } = Astro.props;
+---
+<section id="advertisements" class="section--tight">
+  <div class="container stack">
+    <div>
+      <span class="eyebrow">Advertisement</span>
+      <h2>{heading}</h2>
+      <p class="lead">{intro}</p>
+    </div>
+    <div class="stack">
+      <h3>{title}</h3>
+      <div class="advert-grid">
+        {items.map((item) => (
+          <figure>
+            <a href={item.image.src} target="_blank" rel="noopener noreferrer">
+              <img src={item.image.src} alt={item.image.alt} loading="lazy" />
+              <figcaption><span>Advertisement</span>{item.caption}</figcaption>
+            </a>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

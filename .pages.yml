@@ -1,0 +1,407 @@
+# Pages CMS configuration — https://pagescms.org
+# This file lets the client edit all site content, upload images and paste
+# YouTube links through a web form, without touching any code.
+#
+# How to use:
+# 1. Go to https://app.pagescms.org and sign in with GitHub.
+# 2. Select this repository (Pages CMS reads this .pages.yml automatically).
+# 3. Edit content under "Site Settings", "Villa Page", "Promotions", "Tours",
+#    "Projects", "Services", "Reviews" and "Gallery Images" — every change is committed
+#    to GitHub and triggers a new deploy on Cloudflare Pages automatically.
+# See README.md -> "Using Pages CMS" for the full walkthrough.
+
+media:
+  input: public/uploads
+  output: /uploads
+
+components:
+  image-field:
+    fields:
+      - name: src
+        label: "Image"
+        type: image
+        required: true
+      - name: alt
+        label: "Alt text (for accessibility & SEO)"
+        type: string
+        required: true
+
+  whatsapp-button:
+    fields:
+      - name: label
+        label: "Button label"
+        type: string
+        required: true
+      - name: whatsappMessage
+        label: "Pre-filled WhatsApp message"
+        type: text
+
+content:
+  # ---------------- SITE SETTINGS (single file) ----------------
+  - name: site-settings
+    label: "Site Settings"
+    icon: settings
+    type: file
+    path: src/content/site/settings.yml
+    fields:
+      - { name: brandName, label: "Group brand name", type: string, required: true }
+      - { name: villaBrandName, label: "Villa sub-brand name", type: string, required: true }
+      - { name: domain, label: "Website domain", type: string, required: true }
+      - { name: phone, label: "Phone number (with country code)", type: string, required: true }
+      - { name: whatsapp, label: "WhatsApp number (digits only, e.g. 94763711177)", type: string, required: true }
+      - { name: email, label: "Contact email", type: string, required: true }
+      - { name: address, label: "Address", type: text, required: true }
+      - { name: sinhalaTagline, label: "Sinhala tagline (homepage hero)", type: string }
+      - { name: sinhalaFooter, label: "Sinhala footer line", type: string }
+      - name: social
+        label: "Social links"
+        type: object
+        fields:
+          - { name: facebook, label: "Facebook URL", type: string }
+          - { name: instagram, label: "Instagram URL", type: string }
+          - { name: tiktok, label: "TikTok URL", type: string }
+          - { name: youtube, label: "YouTube channel URL", type: string }
+      - name: ratingBadges
+        label: "Rating badges"
+        type: object
+        fields:
+          - { name: show, label: "Show rating badges on the site", type: boolean, default: false }
+          - { name: tripadvisor, label: "Tripadvisor rating", type: number }
+          - { name: google, label: "Google rating", type: number }
+          - { name: bookingcom, label: "Booking.com rating", type: number }
+          - { name: airbnb, label: "Airbnb rating", type: number }
+      - { name: web3formsKeyNote, label: "Note about Web3Forms key (internal, not shown on site)", type: text }
+
+  # ---------------- VILLA PAGE SECTIONS (fixed files) ----------------
+  - name: villa-hero
+    label: "Villa Page -> Hero"
+    icon: image
+    type: file
+    path: src/content/villa/hero.yml
+    fields:
+      - { name: section, type: string, hidden: true, default: hero }
+      - name: data
+        type: object
+        fields:
+          - { name: eyebrow, label: "Eyebrow text", type: string }
+          - { name: heading, label: "Headline (wrap emphasised words in {em}...{/em})", type: string, required: true }
+          - { name: subtext, label: "Subheading", type: text }
+          - { name: sinhalaLine, label: "Sinhala line", type: string }
+          - { name: image, label: "Hero image", type: object, component: image-field }
+          - { name: primaryButton, label: "Primary button", type: object, component: whatsapp-button }
+          - { name: secondaryButton, label: "Secondary button", type: object, component: whatsapp-button }
+
+  - name: villa-stay
+    label: "Villa Page -> Stay (Rooms)"
+    icon: bed
+    type: file
+    path: src/content/villa/stay.yml
+    fields:
+      - { name: section, type: string, hidden: true, default: stay }
+      - name: data
+        type: object
+        fields:
+          - { name: heading, type: string, required: true }
+          - { name: intro, type: text }
+          - name: rooms
+            label: "Villa rooms"
+            type: object
+            list: { min: 1, max: 6 }
+            fields:
+              - { name: name, label: "Room name", type: string, required: true }
+              - { name: tagline, label: "Tagline (e.g. For Two)", type: string }
+              - { name: description, type: text }
+              - { name: amenities, label: "Amenities", type: string, list: true }
+              - { name: image, label: "Room photo", type: object, component: image-field }
+              - { name: ctaLabel, label: "Button label", type: string }
+              - { name: whatsappMessage, label: "Pre-filled WhatsApp message", type: text }
+
+  - name: villa-escapes
+    label: "Villa Page -> Private Escapes"
+    icon: clock
+    type: file
+    path: src/content/villa/escapes.yml
+    fields:
+      - { name: section, type: string, hidden: true, default: escapes }
+      - name: data
+        type: object
+        fields:
+          - { name: heading, type: string, required: true }
+          - { name: intro, type: text }
+          - name: packages
+            label: "Packages"
+            type: object
+            list: true
+            fields:
+              - { name: name, label: "Package name", type: string, required: true }
+              - { name: timing, label: "Timing", type: string }
+              - { name: priceText, label: "Price text", type: string }
+              - { name: whatsappMessage, label: "Pre-filled WhatsApp message", type: text }
+
+  - name: villa-story
+    label: "Villa Page -> The Story"
+    icon: book
+    type: file
+    path: src/content/villa/story.yml
+    fields:
+      - { name: section, type: string, hidden: true, default: story }
+      - name: data
+        type: object
+        fields:
+          - { name: label, label: "Label", type: string }
+          - { name: heading, type: string, required: true }
+          - { name: paragraphs, label: "Paragraphs", type: text, list: true }
+          - { name: caption, label: "Image caption", type: string }
+          - { name: image, label: "Story image", type: object, component: image-field }
+
+  - name: villa-couples
+    label: "Villa Page -> Private for Two"
+    icon: heart
+    type: file
+    path: src/content/villa/couples.yml
+    fields:
+      - { name: section, type: string, hidden: true, default: couples }
+      - name: data
+        type: object
+        fields:
+          - { name: label, type: string }
+          - { name: heading, type: string, required: true }
+          - { name: body, type: text }
+          - name: points
+            label: "Points"
+            type: object
+            list: true
+            fields:
+              - { name: title, type: string, required: true }
+              - { name: text, type: text }
+          - { name: image, label: "Image", type: object, component: image-field }
+          - { name: imageCaption, label: "Image caption", type: text }
+          - { name: tags, label: "Tags", type: string, list: true }
+
+  - name: villa-videos
+    label: "Villa Page -> Videos"
+    icon: video
+    type: file
+    path: src/content/villa/videos.yml
+    fields:
+      - { name: section, type: string, hidden: true, default: videos }
+      - name: data
+        type: object
+        fields:
+          - name: items
+            label: "Video blocks"
+            type: object
+            list: { min: 2, max: 2 }
+            fields:
+              - { name: title, type: string, required: true }
+              - { name: description, type: text }
+              - name: youtube
+                label: "YouTube link (paste the full URL, e.g. https://www.youtube.com/watch?v=...)"
+                type: string
+
+  - name: villa-location
+    label: "Villa Page -> Location"
+    icon: map-pin
+    type: file
+    path: src/content/villa/location.yml
+    fields:
+      - { name: section, type: string, hidden: true, default: location }
+      - name: data
+        type: object
+        fields:
+          - { name: heading, type: string, required: true }
+          - { name: intro, type: text }
+          - { name: lat, label: "Latitude", type: number, required: true }
+          - { name: lng, label: "Longitude", type: number, required: true }
+          - { name: directionsUrl, label: "Google Maps directions URL", type: string }
+          - name: nearby
+            label: "Nearby places"
+            type: object
+            list: true
+            fields:
+              - { name: place, type: string, required: true }
+              - { name: distance, type: string, required: true }
+
+  # ---------------- PROMOTIONS ----------------
+  - name: tourism-promotions
+    label: "Tourism Page -> Offers & Local Opportunities"
+    icon: image
+    type: file
+    path: src/content/advertisements/tourism.yml
+    fields:
+      - { name: heading, label: "Section heading", type: string, required: true }
+      - { name: intro, label: "Introduction", type: text }
+      - { name: title, label: "Promotion group title", type: string, required: true }
+      - name: items
+        label: "Promotions"
+        type: object
+        list: true
+        fields:
+          - { name: image, label: "Promotion image", type: object, component: image-field }
+          - { name: caption, label: "Caption", type: string, required: true }
+
+  - name: construction-promotions
+    label: "Construction Page -> Offers & Local Opportunities"
+    icon: image
+    type: file
+    path: src/content/advertisements/construction.yml
+    fields:
+      - { name: heading, label: "Section heading", type: string, required: true }
+      - { name: intro, label: "Introduction", type: text }
+      - { name: title, label: "Promotion group title", type: string, required: true }
+      - name: items
+        label: "Promotions"
+        type: object
+        list: true
+        fields:
+          - { name: image, label: "Promotion image", type: object, component: image-field }
+          - { name: caption, label: "Caption", type: string, required: true }
+
+  # ---------------- TOURS COLLECTION ----------------
+  - name: tours
+    label: "Tours"
+    icon: compass
+    type: collection
+    path: src/content/tours
+    filename: "{fields.slug}.md"
+    view:
+      fields: [title, duration, featured, placeholder, draft]
+      primary: title
+    fields:
+      - { name: title, label: "Tour title", type: string, required: true }
+      - { name: slug, label: "URL slug (letters, numbers, hyphens only)", type: string, required: true }
+      - { name: excerpt, label: "Short excerpt (for cards)", type: text, required: true }
+      - { name: description, label: "Full description", type: rich-text, required: true }
+      - { name: duration, label: "Duration", type: string }
+      - { name: priceText, label: "Price text (e.g. 'Contact for pricing')", type: string }
+      - { name: heroImage, label: "Hero image", type: object, component: image-field }
+      - { name: gallery, label: "Gallery", type: object, list: true, component: image-field }
+      - { name: youtube, label: "YouTube link (optional)", type: string }
+      - { name: featured, label: "Show on homepage", type: boolean, default: false }
+      - { name: order, label: "Display order", type: number, default: 0 }
+      - { name: placeholder, label: "This is placeholder content", type: boolean, default: true }
+      - { name: draft, label: "Hide from site (draft)", type: boolean, default: false }
+
+  # ---------------- CONSTRUCTION PROJECTS COLLECTION ----------------
+  - name: projects
+    label: "Construction Projects"
+    icon: hard-hat
+    type: collection
+    path: src/content/projects
+    filename: "{fields.slug}.md"
+    view:
+      fields: [title, category, year, featured, placeholder, draft]
+      primary: title
+    fields:
+      - { name: title, label: "Project title", type: string, required: true }
+      - { name: slug, label: "URL slug (letters, numbers, hyphens only)", type: string, required: true }
+      - name: category
+        label: "Category"
+        type: select
+        required: true
+        options:
+          values:
+            - { value: new-build, label: "New Build" }
+            - { value: renovation, label: "Renovation" }
+            - { value: villa-hotel, label: "Villa / Boutique Hotel" }
+            - { value: interior-landscaping, label: "Interior & Landscaping" }
+            - { value: project-management, label: "Project Management" }
+      - { name: location, label: "Location", type: string }
+      - { name: year, label: "Year", type: string }
+      - { name: excerpt, label: "Short excerpt (for cards)", type: text, required: true }
+      - { name: description, label: "Full description", type: rich-text, required: true }
+      - { name: heroImage, label: "Hero image", type: object, component: image-field }
+      - { name: gallery, label: "Gallery", type: object, list: true, component: image-field }
+      - { name: youtube, label: "YouTube link (optional)", type: string }
+      - { name: featured, label: "Show on homepage", type: boolean, default: false }
+      - { name: order, label: "Display order", type: number, default: 0 }
+      - { name: placeholder, label: "This is placeholder content", type: boolean, default: true }
+      - { name: draft, label: "Hide from site (draft)", type: boolean, default: false }
+
+  # ---------------- SERVICES (tourism + construction) ----------------
+  - name: services
+    label: "Services"
+    icon: list
+    type: collection
+    path: src/content/services
+    filename: "{fields.title}.md"
+    view:
+      fields: [title, group, order]
+      primary: title
+    fields:
+      - { name: title, label: "Service title", type: string, required: true }
+      - name: group
+        label: "Belongs to"
+        type: select
+        required: true
+        options:
+          values:
+            - { value: tourism, label: "Tourism" }
+            - { value: construction, label: "Construction" }
+      - name: icon
+        label: "Icon"
+        type: select
+        options:
+          values: [leaf, home, hammer, building, clipboard]
+      - { name: summary, label: "One or two sentence summary", type: text, required: true }
+      - { name: order, label: "Display order", type: number, default: 0 }
+      - { name: placeholder, label: "This is placeholder content", type: boolean, default: true }
+
+  # ---------------- REVIEWS ----------------
+  - name: reviews
+    label: "Reviews"
+    icon: star
+    type: collection
+    path: src/content/reviews
+    filename: "{fields.name}-{fields.date}.yml"
+    view:
+      fields: [name, source, rating, date, published]
+      primary: name
+    fields:
+      - { name: name, label: "Guest name", type: string, required: true }
+      - name: source
+        label: "Source"
+        type: select
+        required: true
+        options:
+          values: [Tripadvisor, Google, Booking.com, Airbnb, Direct]
+      - { name: rating, label: "Rating (1-5)", type: number, required: true }
+      - { name: text, label: "Review text", type: text, required: true }
+      - { name: date, label: "Date", type: date, required: true }
+      - { name: published, label: "Published (visible on site)", type: boolean, default: true }
+
+  # ---------------- GALLERY IMAGES ----------------
+  - name: gallery-images
+    label: "Gallery Images"
+    icon: image
+    type: collection
+    path: src/content/gallery
+    filename: "{fields.group}-{fields.order}.yml"
+    view:
+      fields: [group, category, order]
+      primary: group
+    fields:
+      - { name: group, label: "Group name (e.g. 'Inside the Villa')", type: string, required: true }
+      - name: category
+        label: "Category"
+        type: select
+        required: true
+        options:
+          values: [villa, tourism, construction]
+      - { name: image, label: "Image", type: object, component: image-field }
+      - { name: order, label: "Display order", type: number, default: 0 }
+
+  # ---------------- FLAT PAGES (About, etc.) ----------------
+  - name: pages
+    label: "Pages (About, etc.)"
+    icon: file-text
+    type: collection
+    path: src/content/pages
+    filename: "{fields.title}.md"
+    view:
+      fields: [title]
+      primary: title
+    fields:
+      - { name: title, label: "Page title", type: string, required: true }
+      - { name: description, label: "Meta description", type: text }
+      - { name: body, label: "Content", type: rich-text }

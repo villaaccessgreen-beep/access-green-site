@@ -1,0 +1,26 @@
+---
+interface Props {
+  id?: string;
+  label: string;
+  heading: string;
+  paragraphs: string[];
+  caption?: string;
+  image: { src: string; alt: string };
+  reverse?: boolean;
+  dark?: boolean;
+}
+const { id, label, heading, paragraphs, caption, image, reverse, dark } = Astro.props;
+---
+<section id={id} class={dark ? 'section--dark' : ''}>
+  <div class={`container split split--2 ${reverse ? 'is-reverse' : ''}`}>
+    <div class="split-media">
+      <img src={image.src} alt={image.alt} loading="lazy" />
+      {caption && <p class="split-caption">{caption}</p>}
+    </div>
+    <div>
+      <span class="eyebrow">{label}</span>
+      <h2>{heading}</h2>
+      {paragraphs.map((p) => <p class="lead" style="max-width: 48ch;">{p}</p>)}
+    </div>
+  </div>
+</section>

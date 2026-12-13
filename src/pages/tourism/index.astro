@@ -1,0 +1,117 @@
+---
+import { getEntry, getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import ContentCard from '../../components/ContentCard.astro';
+import AdvertisementSection from '../../components/AdvertisementSection.astro';
+
+const settings = (await getEntry('site', 'settings'))!.data;
+const tours = (await getCollection('tours', ({ data }) => !data.draft && !data.placeholder)).sort((a, b) => a.data.order - b.data.order);
+const advertisements = (await getEntry('advertisements', 'tourism'))!.data;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  itemListElement: tours.map((t, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: {
+      '@type': 'TouristTrip',
+      name: t.data.title,
+      description: t.data.excerpt,
+      url: `${settings.domain}/tourism/${t.data.slug}`,
+    },
+  })),
+};
+---
+<BaseLayout
+  title="Tourism Services — Access Green, Galle"
+  description="Airport transfers, day and multi-day tours, private trips, vehicle hire, diving, boat tours and restaurant information for Galle and Sri Lanka's south coast."
+  path="/tourism"
+  jsonLd={jsonLd}
+>
+  <Hero
+    eyebrow="Access Green · Tourism"
+    heading="See the South Coast {em}Your Way{/em}"
+    subtext="Kasun Travel & Tours advertises airport transfers, day and multi-day tours, private trips, vehicle hire, diving and boat tours across Galle and the south coast."
+    image={{ src: '/uploads/gallery/nearby-01.jpg', alt: 'Coastal scenery near Rumassala, Galle' }}
+    whatsapp={settings.whatsapp}
+    primaryButton={{ label: 'Ask About a Tour', whatsappMessage: 'Hi, I would like to ask about your tours around Galle.' }}
+    short
+  />
+
+  <section id="tour-services">
+    <div class="container stack">
+      <div class="center" style="max-width: 60ch;">
+        <h2>Travel, Tours & Local Experiences</h2>
+        <p class="lead center">The supplied Kasun Travel & Tours promotions list the following services. Contact the team to confirm availability, schedules and current rates.</p>
+      </div>
+      <div class="card-grid card-grid--3">
+        <div class="form-card stack">
+          <h3>Transport & Tours</h3>
+          <ul class="amenity-list">
+            <li>Airport pickup and drop-off</li>
+            <li>Day and multi-day tours</li>
+            <li>Private tours</li>
+            <li>Special hires and long trips</li>
+            <li>Bike, tuk-tuk and car rentals</li>
+          </ul>
+        </div>
+        <div class="form-card stack">
+          <h3>Coast & Outdoor Activities</h3>
+          <ul class="amenity-list">
+            <li>Diving trips</li>
+            <li>Boat tours</li>
+            <li>Leisure trips around Galle and Tangalla</li>
+            <li>Jungle Beach, about 300 m from Villa Access Green</li>
+          </ul>
+          <p>Promoted villa packages include day-out, night-out, full-day, family and group options. Ask for current availability and rates.</p>
+        </div>
+        <div class="form-card stack">
+          <h3>Jungle Kitchen Restaurant</h3>
+          <p>The promotions list Jungle Kitchen Restaurant in the Rumassala / Unawatuna area.</p>
+          <p>Per-person prices printed on the supplied poster:</p>
+          <ul class="amenity-list">
+            <li>Breakfast: LKR 250</li>
+            <li>Lunch: LKR 300</li>
+            <li>Dinner: LKR 250</li>
+          </ul>
+          <p>These are the poster prices; please confirm they are still current before ordering.</p>
+        </div>
+      </div>
+      <div class="form-card stack">
+        <h3>Areas named in the promotions</h3>
+        <p>Rumassala, Unawatuna, Hikkaduwa, Dikwella, Galle Port, Habaraduwa, Ahangama and Cabalana, Matara and Polhena, Thalpe, Gintota, Talalla, Hiriketiya, Tangalla, Kottawa, Deniyaya, Ella, Arugam Bay, Ambalangoda, Ahungalla, Dondra, Mirissa and Weligama.</p>
+      </div>
+    </div>
+  </section>
+
+  {tours.length > 0 && (
+    <section class="section--tight">
+      <div class="container stack">
+        <div class="center" style="max-width: 60ch;">
+          <h2>Featured Tours</h2>
+        </div>
+        <div class="card-grid card-grid--3">
+          {tours.map((t) => (
+            <ContentCard
+              href={`/tourism/${t.data.slug}`}
+              image={t.data.heroImage}
+              meta={`${t.data.duration} · ${t.data.priceText}`}
+              title={t.data.title}
+              excerpt={t.data.excerpt}
+              placeholder={false}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <AdvertisementSection
+    heading={advertisements.heading}
+    intro={advertisements.intro}
+    title={advertisements.title}
+    items={advertisements.items}
+  />
+</BaseLayout>
