@@ -257,11 +257,18 @@ section {
 .nav-toggle span::after { position: absolute; top: 6px; }
 
 .mobile-nav {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 1;
   display: none;
   flex-direction: column;
   gap: 2px;
   background: var(--cream);
   border-top: 1px solid var(--line);
+  max-height: calc(100vh - var(--header-h));
+  overflow-y: auto;
 }
 .mobile-nav.is-open { display: flex; }
 .mobile-nav a {
@@ -341,6 +348,25 @@ section {
 .hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
 
 .hero--short { min-height: 56vh; }
+
+@media (max-width: 600px) {
+  .hero--short { min-height: 0; }
+  .hero--short .hero-content { padding-block: var(--space-4); }
+  .hero--short .lead { font-size: 1rem; line-height: 1.5; }
+  .hero:not(.hero--short) {
+    min-height: 0;
+    padding-block: 0;
+  }
+  .hero:not(.hero--short) .hero-content { padding-block: 2rem; }
+  .hero:not(.hero--short) h1 { font-size: clamp(2rem, 8vw, 2.5rem); }
+  .hero:not(.hero--short) .lead { font-size: 1rem; line-height: 1.5; }
+  .hero:not(.hero--short) .hero-sinhala { font-size: 0.85rem; margin-bottom: 1rem; }
+  .hero:not(.hero--short) .hero-actions { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
+  .hero:not(.hero--short) .hero-actions .btn { width: 100%; }
+  #tour-services { padding-block: var(--space-4); }
+  .tour-service-card.form-card,
+  .form-card.tour-service-destinations { padding: 1.25rem; }
+}
 
 /* ---------- cards ---------- */
 
@@ -453,6 +479,37 @@ section {
 .tour-service-destinations { margin-top: var(--space-3); }
 .tour-service-destinations h3 { margin-bottom: 0.35em; }
 .tour-service-destinations p { margin-bottom: 0; }
+
+.tourism-preview {
+  background: var(--cream-2);
+}
+.tourism-preview__card {
+  display: grid;
+  overflow: hidden;
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+.tourism-preview__image {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+.tourism-preview__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+}
+.tourism-preview__body h2 { margin-bottom: 0.4em; }
+.tourism-preview__body p { color: var(--ink-soft); }
+.tourism-preview__body .btn { width: 100%; }
+@media (min-width: 800px) {
+  .tourism-preview__card { grid-template-columns: 1fr 1fr; }
+  .tourism-preview__image { height: 100%; min-height: 340px; }
+  .tourism-preview__body { justify-content: center; }
+  .tourism-preview__body .btn { width: auto; }
+}
 
 /* ---------- room / package panels ---------- */
 

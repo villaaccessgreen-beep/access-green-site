@@ -81,27 +81,48 @@ const jsonLd = {
     </div>
   </section>
 
-  {tours.length > 0 && <section class="section--tight" style="background: var(--cream-2);">
-    <div class="container stack">
-      <div class="center" style="max-width: 60ch;">
-        <span class="eyebrow">Featured Tours</span>
-        <h2>A Few Ways to See the Coast</h2>
+  {tours.length > 0 ? (
+    <section class="section--tight" style="background: var(--cream-2);">
+      <div class="container stack">
+        <div class="center" style="max-width: 60ch;">
+          <span class="eyebrow">Featured Tours</span>
+          <h2>A Few Ways to See the Coast</h2>
+        </div>
+        <div class="card-grid card-grid--3">
+          {tours.map((t) => (
+            <ContentCard
+              href={`/tourism/${t.data.slug}`}
+              image={t.data.heroImage}
+              meta={t.data.duration}
+              title={t.data.title}
+              excerpt={t.data.excerpt}
+              placeholder={t.data.placeholder}
+            />
+          ))}
+        </div>
+        <div class="center"><a class="btn btn--outline" href="/tourism">View All Tours</a></div>
       </div>
-      <div class="card-grid card-grid--3">
-        {tours.map((t) => (
-          <ContentCard
-            href={`/tourism/${t.data.slug}`}
-            image={t.data.heroImage}
-            meta={t.data.duration}
-            title={t.data.title}
-            excerpt={t.data.excerpt}
-            placeholder={t.data.placeholder}
+    </section>
+  ) : (
+    <section class="section--tight tourism-preview" aria-labelledby="tourism-preview-title">
+      <div class="container">
+        <div class="tourism-preview__card">
+          <img
+            class="tourism-preview__image"
+            src="/uploads/villa/rumassala-coast.webp"
+            alt="Southern coast near Rumassala, with palm trees above the ocean"
+            loading="lazy"
           />
-        ))}
+          <div class="tourism-preview__body">
+            <span class="eyebrow">Kasun Travel & Tours</span>
+            <h2 id="tourism-preview-title">Explore the South Coast & Beyond</h2>
+            <p>Arrange airport transfers, private island tours, and coastal adventures with a local team in Galle.</p>
+            <a class="btn btn--primary" href="/tourism">Explore Tourism Services</a>
+          </div>
+        </div>
       </div>
-      <div class="center"><a class="btn btn--outline" href="/tourism">View All Tours</a></div>
-    </div>
-  </section>}
+    </section>
+  )}
 
   {projects.length > 0 && <section class="section--tight">
     <div class="container stack">
