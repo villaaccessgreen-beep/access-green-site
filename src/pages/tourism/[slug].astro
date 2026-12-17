@@ -63,9 +63,8 @@ const jsonLd = {
       <div class="form-card stack" style="align-self: start;">
         <h3 style="margin-bottom: 0;">Plan This Tour</h3>
         <p class="lead" style="font-size: 0.95rem;">Duration: {tour.data.duration}</p>
-        <p class="lead" style="font-size: 0.95rem; margin-top: -1em;">{tour.data.priceText}</p>
         <a class="btn btn--whatsapp btn--block" href={waLink(settings.whatsapp, `Hi, I would like to ask about the ${tour.data.title}.`)} target="_blank" rel="noopener noreferrer">
-          Inquire on WhatsApp
+          Book via WhatsApp
         </a>
         <a class="btn btn--outline btn--block" href="/tourism">← All Tours</a>
       </div>

@@ -27,7 +27,7 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'LodgingBusiness',
   name: 'Villa Access Green',
-  description: 'Private one- and four-bedroom villas on Rumassala hilltop, Galle, 300m from Jungle Beach.',
+  description: 'A peaceful coastal retreat in Rumassala, Unawatuna, with flexible stays, dining, wellness facilities, and event spaces.',
   url: `${settings.domain}/villa`,
   telephone: settings.phone,
   address: {
@@ -45,7 +45,7 @@ const jsonLd = {
 ---
 <BaseLayout
   title="Villa Access Green — Private Hilltop Villas, Rumassala, Galle"
-  description="Private one- and four-bedroom villas on Rumassala hilltop, Galle, 300m from Jungle Beach. Book direct on WhatsApp. Day, night, full-day and group stays available."
+  description="Enjoy a peaceful coastal retreat in Rumassala, Unawatuna. Villa Access Green offers flexible stays, Jungle Kitchen dining, wellness facilities, and event spaces."
   path="/villa"
   image={hero.image.src}
   jsonLd={jsonLd}
@@ -64,6 +64,53 @@ const jsonLd = {
   <StaySection heading={stay.heading} intro={stay.intro} rooms={stay.rooms} whatsapp={settings.whatsapp} />
 
   <EscapesSection heading={escapes.heading} intro={escapes.intro} packages={escapes.packages} whatsapp={settings.whatsapp} />
+
+  <section id="facilities" style="background: var(--cream-2);">
+    <div class="container stack">
+      <div class="center" style="max-width: 60ch;">
+        <span class="eyebrow">On the Property</span>
+        <h2>Villa Facilities & Wellness</h2>
+        <p class="lead center">Slow down and enjoy the coast, the pool, and the peaceful tropical surroundings.</p>
+      </div>
+      <div class="card-grid card-grid--3">
+        <div class="form-card stack"><h3>Pool & Coast</h3><p>Refresh in the outdoor swimming pool surrounded by greenery, with direct beach access along the Unawatuna and Rumassala coast.</p></div>
+        <div class="form-card stack"><h3>Rest & Recharge</h3><p>Relax with private bathtub and spa access, or take a quiet walk and enjoy the immersive jungle surroundings.</p></div>
+        <div class="form-card stack"><h3>Fish Spa</h3><p>Unwind with doctor fish spa treatments in the on-site fish therapy pool.</p></div>
+      </div>
+      <div class="center"><a class="btn btn--whatsapp" href={`https://wa.me/${settings.whatsapp}?text=${encodeURIComponent('Hi, I would like to ask about Villa Access Green facilities and wellness experiences.')}`} target="_blank" rel="noopener noreferrer">Ask about facilities on WhatsApp</a></div>
+    </div>
+  </section>
+
+  <section id="dining">
+    <div class="container stack">
+      <div class="center" style="max-width: 60ch;">
+        <span class="eyebrow">Jungle Kitchen Restaurant</span>
+        <h2>Dining in a Tropical Setting</h2>
+        <p class="lead center">Enjoy freshly prepared local and international dishes at the villa.</p>
+      </div>
+      <div class="card-grid card-grid--3">
+        <div class="form-card stack"><h3>Fresh Food</h3><p>A special menu of local and international dishes, prepared fresh and served in a tropical setting.</p></div>
+        <div class="form-card stack"><h3>Flexible Meal Plans</h3><p>Breakfast, lunch, and dinner options are available for individual guests and groups.</p></div>
+        <div class="form-card stack"><h3>Ways to Enjoy</h3><p>Dine in, order takeaway, or arrange local delivery.</p></div>
+      </div>
+      <div class="center"><a class="btn btn--whatsapp" href={`https://wa.me/${settings.whatsapp}?text=${encodeURIComponent('Hi, I would like to ask about the Jungle Kitchen Restaurant menu and meal options.')}`} target="_blank" rel="noopener noreferrer">Ask about dining on WhatsApp</a></div>
+    </div>
+  </section>
+
+  <section id="events" style="background: var(--cream-2);">
+    <div class="container stack">
+      <div class="center" style="max-width: 60ch;">
+        <span class="eyebrow">Gather by the Sea</span>
+        <h2>Events & Private Functions</h2>
+        <p class="lead center">Celebrate at the villa or by the beach, with event hosting tailored to your occasion.</p>
+      </div>
+      <div class="card-grid card-grid--2">
+        <div class="form-card stack"><h3>Weddings & Functions</h3><p>Beachside and villa wedding venues for intimate gatherings through large celebrations of up to 400 guests.</p></div>
+        <div class="form-card stack"><h3>Birthdays & Celebrations</h3><p>Customized party setups and venue options for birthdays and private milestones of up to 50 guests.</p></div>
+      </div>
+      <div class="center"><a class="btn btn--whatsapp" href={`https://wa.me/${settings.whatsapp}?text=${encodeURIComponent('Hi, I would like to discuss hosting an event at Villa Access Green.')}`} target="_blank" rel="noopener noreferrer">Plan an event via WhatsApp</a></div>
+    </div>
+  </section>
 
   <StorySplit
     id="story"

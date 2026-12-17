@@ -3,44 +3,49 @@ import { getEntry, getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/Hero.astro';
 import ContentCard from '../../components/ContentCard.astro';
-import Icon from '../../components/Icon.astro';
 import QuoteForm from '../../components/QuoteForm.astro';
 import AdvertisementSection from '../../components/AdvertisementSection.astro';
+import { waLink } from '../../lib/whatsapp';
 
 const settings = (await getEntry('site', 'settings'))!.data;
 const projects = (await getCollection('projects', ({ data }) => !data.draft && !data.placeholder)).sort((a, b) => a.data.order - b.data.order);
-const services = (await getCollection('services', ({ data }) => data.group === 'construction' && !data.placeholder)).sort((a, b) => a.data.order - b.data.order);
 const advertisements = (await getEntry('advertisements', 'construction'))!.data;
-const roles = [
-  'Electricians', 'Plumbers', 'Masons', 'Tilers', 'Painters', 'Welders',
-  'General labourers', 'Chefs', 'Cleaners', 'Bartenders',
-  'Housekeepers', 'Hotel and villa maintenance team', 'Reception staff',
-  'Cashiers', 'Management', 'Accountants', 'Engineers', 'Site supervisors',
-  'HR managers', 'Drivers',
+const serviceGroups = [
+  { title: 'Structural & General Contracting', summary: 'Masonry, carpentry, aluminum fabrication, and custom iron works.' },
+  { title: 'Interior & Exterior Finishes', summary: 'Professional painting, tiling, titanium finishes, and epoxy terrazzo flooring.' },
+  { title: 'Electrical & Plumbing Systems', summary: 'Single-phase and three-phase house wiring, general electrical installations, and complete plumbing works.' },
+  { title: 'Energy & Climate Solutions', summary: 'Cooling system installations, solar panel setups, and hot-water panel systems.' },
+  { title: 'Outdoor & Leisure Builds', summary: 'Custom swimming pool construction and professional landscaping.' },
+  { title: 'Hotel & Villa Maintenance', summary: 'Ongoing property upkeep, repairs, and technical support for villas, hotels, and residences.' },
 ];
-const benefits = ['Food', 'Accommodation', 'Insurance', 'Transport', 'EPF / ETF'];
+const roleGroups = [
+  { title: 'Technical & Trade Roles', roles: 'Electricians, Plumbers, Masons, Tilers, Painters, Welders, Engineers, and Site Supervisors (skilled and trainee positions).' },
+  { title: 'Hospitality & Maintenance Roles', roles: 'Hotel and Villa Maintenance Technicians, Chefs, Barmen, Housekeeping, Cleaners, and All-Round General Laborers.' },
+  { title: 'Management & Operations Roles', roles: 'Management professionals (male and female), HR Managers, Accountants, Cashiers, Receptionists, and Drivers.' },
+];
+const benefits = ['Meals', 'Accommodation', 'Insurance', 'Transport', 'EPF / ETF'];
 const officePhoneLink = 'tel:+94912251939';
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'GeneralContractor',
-  name: 'Access Green Construction',
+  name: 'Kasun Construction Team',
   url: `${settings.domain}/construction`,
   telephone: settings.phone,
   address: { '@type': 'PostalAddress', addressLocality: 'Galle', addressRegion: 'Southern Province', addressCountry: 'LK' },
 };
 ---
 <BaseLayout
-  title="Construction Services — Access Green, Galle"
-  description="New builds, renovations, boutique villa/hotel construction, interior & landscaping and project management, based in Galle, Sri Lanka."
+  title="Kasun Construction Team — Construction & Maintenance, Galle"
+  description="Residential, commercial, and hospitality construction, engineering, swimming pool builds, and villa and hotel maintenance in Unawatuna, Galle."
   path="/construction"
   jsonLd={jsonLd}
 >
   <Hero
-    eyebrow="Access Green · Construction"
-    heading="Kasun Construction Team, {em}Unawatuna · Galle{/em}"
-    subtext="Kasun Construction Team in Unawatuna, Galle advertises electrical, plumbing, masonry, finishing, solar and hot-water systems, hotel and villa maintenance, pool construction and landscaping."
-    image={{ src: '/uploads/advertisements/promo-06.jpg', alt: 'Kasun Construction Team services and recruitment poster' }}
+    eyebrow="Kasun Construction Team · Unawatuna, Galle"
+    heading="Complete Building, Engineering & {em}Villa Maintenance{/em}"
+    subtext="Operating from Unawatuna, Galle, Kasun Construction Team delivers end-to-end residential, commercial, and hospitality construction services. From structural masonry and electrical installations to swimming pool construction and ongoing hotel maintenance, our skilled professionals bring reliability and craftsmanship to every project."
+    image={{ src: '/uploads/gallery/construction-site.jpg', alt: 'Scaffolding and crane at a building construction site' }}
     whatsapp={settings.whatsapp}
     primaryButton={{ label: 'Request a Quote', href: '#quote' }}
     short
@@ -49,15 +54,15 @@ const jsonLd = {
   <section id="services">
     <div class="container stack">
       <div class="center" style="max-width: 60ch;">
-        <h2>Construction Services</h2>
-        <p class="lead center">These services are listed in the supplied Kasun Construction Team promotions.</p>
+        <h2>Construction, Finishing & Specialty Works</h2>
+        <p class="lead center">From structural work and technical systems to specialist finishes and ongoing property care, our team supports projects from start to finish.</p>
       </div>
       <div class="card-grid card-grid--3">
-        {services.map((s) => (
+        {serviceGroups.map((service) => (
           <div class="pillar-card" style="min-height:220px;">
-            <Icon name={s.data.icon} style="width:28px;height:28px;color:#b99a5b;" />
-            <h3 style="font-size: 1.2rem;">{s.data.title}</h3>
-            <p>{s.data.summary}</p>
+            <h3 style="font-size: 1.2rem;">{service.title}</h3>
+            <p>{service.summary}</p>
+            <a class="btn btn--on-dark btn--outline btn--sm" href={waLink(settings.whatsapp, `Hi, I would like to request a quote for ${service.title.toLowerCase()}.`)} target="_blank" rel="noopener noreferrer">Request a Quote</a>
           </div>
         ))}
       </div>
@@ -89,24 +94,24 @@ const jsonLd = {
   <section id="careers" class="section--tight" style="background: var(--cream-2);">
     <div class="container stack">
       <div class="center" style="max-width: 60ch;">
-        <h2>Careers with Kasun Construction Team</h2>
-        <p class="lead center">The supplied hiring posters list the roles below. Contact the team to check current openings and training requirements.</p>
+        <h2>Join the Kasun Construction Team</h2>
+        <p class="lead center">We welcome skilled tradespeople, hospitality staff, and management professionals who want to grow with us. Contact the team to ask about current openings.</p>
       </div>
       <div class="split split--2">
         <div class="form-card stack">
-          <h3>Roles listed</h3>
-          <ul class="amenity-list">
-            {roles.map((role) => <li>{role}</li>)}
+          <h3>Career Opportunities</h3>
+          <ul class="amenity-list career-role-list">
+            {roleGroups.map((group) => <li><span><strong>{group.title}:</strong> {group.roles}</span></li>)}
           </ul>
         </div>
         <div class="form-card stack">
-          <h3>Benefits listed</h3>
+          <h3>Staff Benefits</h3>
+          <p>Competitive packages that can include:</p>
           <ul class="amenity-list">
             {benefits.map((benefit) => <li>{benefit}</li>)}
           </ul>
-          <p>Kasun Construction Team is listed in Unawatuna, Galle.</p>
           <a class="btn btn--whatsapp" href={`https://wa.me/${settings.whatsapp}?text=${encodeURIComponent('Hi, I am interested in current vacancies with Kasun Construction Team.')}`} target="_blank" rel="noopener noreferrer">
-            Ask about current vacancies
+            Ask about vacancies on WhatsApp
           </a>
           <a href={officePhoneLink}>Office: +94 91 225 1939</a>
           <a href={`tel:${settings.phone.replace(/[^\d+]/g, '')}`}>Contact: {settings.phone}</a>

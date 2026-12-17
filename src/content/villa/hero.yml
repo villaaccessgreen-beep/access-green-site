@@ -1,12 +1,12 @@
 section: hero
 data:
-  eyebrow: "Rumassala · Galle · Sri Lanka"
-  heading: "A Private Green World, {em}All Your Own{/em}"
-  subtext: "One- and four-bedroom villas hidden on Rumassala's hilltop jungle — a five-minute walk from Jungle Beach, and one WhatsApp message from yours."
+  eyebrow: "Rumassala · Unawatuna · Galle"
+  heading: "A Peaceful Coastal Retreat {em}Surrounded by Nature{/em}"
+  subtext: "Nestled in the lush greenery of Rumassala, Villa Access Green is a tranquil escape where tropical jungle meets the southern coast of Galle. Plan a relaxing getaway, group retreat, or celebration by the sea, with a villa, restaurant, and event spaces designed for comfort and privacy."
   sinhalaLine: "සොබාදහමින් වට වූ පෞද්ගලික නවාතැනක් — සාදරයෙන් පිළිගනිමු"
   image:
     src: "/uploads/villa/hero.jpg"
-    alt: "Villa Access Green hilltop jungle villa, Rumassala, Galle"
+    alt: "Villa Access Green, Rumassala, Galle, with Jungle Beach nearby"
   primaryButton:
     label: "Book on WhatsApp"
     whatsappMessage: "Hi, I would like to book Villa Access Green. Please share availability and rates."

@@ -45,8 +45,15 @@ const jsonLd = {
           <a class="content-card" style="padding: var(--space-3); flex-direction: row; align-items: center; gap: 1rem; text-decoration:none; color:inherit;"
              href={telLink(settings.phone)}>
             <Icon name="phone" style="width:28px;height:28px;color:#b99a5b;flex-shrink:0;" />
-            <div><strong>Phone</strong><br/>{settings.phone}</div>
+            <div><strong>Mobile / Direct Contact</strong><br/>{settings.phone}</div>
           </a>
+          {settings.officeTelephone && (
+            <a class="content-card" style="padding: var(--space-3); flex-direction: row; align-items: center; gap: 1rem; text-decoration:none; color:inherit;"
+               href={telLink(settings.officeTelephone)}>
+              <Icon name="phone" style="width:28px;height:28px;color:#b99a5b;flex-shrink:0;" />
+              <div><strong>Office Telephone</strong><br/>{settings.officeTelephone}</div>
+            </a>
+          )}
           <a class="content-card" style="padding: var(--space-3); flex-direction: row; align-items: center; gap: 1rem; text-decoration:none; color:inherit;"
              href={`mailto:${settings.email}`}>
             <Icon name="mail" style="width:28px;height:28px;color:#b99a5b;flex-shrink:0;" />

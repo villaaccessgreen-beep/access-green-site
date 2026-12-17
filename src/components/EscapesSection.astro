@@ -4,7 +4,6 @@ import { waLink } from '../lib/whatsapp';
 interface Pkg {
   name: string;
   timing: string;
-  priceText: string;
   image?: { src: string; alt: string };
   whatsappMessage: string;
 }
@@ -28,9 +27,8 @@ const { heading, intro, packages, whatsapp } = Astro.props;
           {pkg.image && <img src={pkg.image.src} alt={pkg.image.alt} loading="lazy" />}
           <h3 style="font-size: 1.2rem;">{pkg.name}</h3>
           <span class="timing">{pkg.timing}</span>
-          <span class="price">{pkg.priceText}</span>
           <a class="btn btn--outline btn--sm" href={waLink(whatsapp, pkg.whatsappMessage)} target="_blank" rel="noopener noreferrer">
-            Ask on WhatsApp
+            Book via WhatsApp
           </a>
         </div>
       ))}

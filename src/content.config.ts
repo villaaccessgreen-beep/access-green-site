@@ -20,6 +20,7 @@ const siteSettings = defineCollection({
     villaBrandName: z.string().default('Villa Access Green'),
     domain: z.string().default('https://villaaccessgreen.com'),
     phone: z.string(),
+    officeTelephone: z.string().optional(),
     whatsapp: z.string(), // digits only, e.g. 94763711177
     email: z.string(),
     address: z.string(),

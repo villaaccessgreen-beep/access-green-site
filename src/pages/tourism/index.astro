@@ -4,6 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/Hero.astro';
 import ContentCard from '../../components/ContentCard.astro';
 import AdvertisementSection from '../../components/AdvertisementSection.astro';
+import { waLink } from '../../lib/whatsapp';
 
 const settings = (await getEntry('site', 'settings'))!.data;
 const tours = (await getCollection('tours', ({ data }) => !data.draft && !data.placeholder)).sort((a, b) => a.data.order - b.data.order);
@@ -31,57 +32,58 @@ const jsonLd = {
   jsonLd={jsonLd}
 >
   <Hero
-    eyebrow="Access Green · Tourism"
-    heading="See the South Coast {em}Your Way{/em}"
-    subtext="Kasun Travel & Tours advertises airport transfers, day and multi-day tours, private trips, vehicle hire, diving and boat tours across Galle and the south coast."
-    image={{ src: '/uploads/gallery/nearby-01.jpg', alt: 'Coastal scenery near Rumassala, Galle' }}
+    eyebrow="Kasun Travel & Tours · Unawatuna, Galle"
+    heading="Explore Sri Lanka with {em}Comfort & Local Expertise{/em}"
+    subtext="Kasun Travel & Tours provides reliable private transportation, curated island-wide tours, and adventure bookings. From seamless airport transfers to multi-day cultural and coastal expeditions, we make exploring Sri Lanka effortless."
+    image={{ src: '/uploads/tours/galle-lighthouse-sunset.jpg', alt: 'Galle Lighthouse and the coast at sunset' }}
     whatsapp={settings.whatsapp}
-    primaryButton={{ label: 'Ask About a Tour', whatsappMessage: 'Hi, I would like to ask about your tours around Galle.' }}
+    primaryButton={{ label: 'Book via WhatsApp', whatsappMessage: 'Hi, I would like to plan a trip with Kasun Travel & Tours.' }}
     short
   />
 
   <section id="tour-services">
     <div class="container stack">
       <div class="center" style="max-width: 60ch;">
-        <h2>Travel, Tours & Local Experiences</h2>
-        <p class="lead center">The supplied Kasun Travel & Tours promotions list the following services. Contact the team to confirm availability, schedules and current rates.</p>
+        <h2>Private Transfers & Island-wide Travel</h2>
+        <p class="lead center">Travel comfortably with a flexible fleet and local expertise, whether you need an airport transfer or a multi-stop island itinerary.</p>
       </div>
       <div class="card-grid card-grid--3">
-        <div class="form-card stack">
-          <h3>Transport & Tours</h3>
-          <ul class="amenity-list">
-            <li>Airport pickup and drop-off</li>
-            <li>Day and multi-day tours</li>
-            <li>Private tours</li>
-            <li>Special hires and long trips</li>
-            <li>Bike, tuk-tuk and car rentals</li>
+        <div class="form-card tour-service-card">
+          <img class="tour-service-card__image" src="/uploads/villa/rumassala-coast.webp" alt="Southern coast of Sri Lanka, a scenic stop on intercity journeys" loading="lazy" />
+          <h3>Airport & Intercity Transfers</h3>
+          <p>Arrange hassle-free airport pickup and drop-off, including expressway routes, or comfortable direct transfers between destinations across Sri Lanka.</p>
+          <ul class="amenity-list tour-service-card__list">
+            <li>Cars, vans, and big vans for solo travellers, couples, families, and groups</li>
           </ul>
+          <a class="btn btn--whatsapp" href={waLink(settings.whatsapp, 'Hi, I would like to arrange an airport or intercity transfer.')} target="_blank" rel="noopener noreferrer">Book a transfer</a>
         </div>
-        <div class="form-card stack">
-          <h3>Coast & Outdoor Activities</h3>
-          <ul class="amenity-list">
-            <li>Diving trips</li>
-            <li>Boat tours</li>
-            <li>Leisure trips around Galle and Tangalla</li>
-            <li>Jungle Beach, about 300 m from Villa Access Green</li>
+        <div class="form-card tour-service-card">
+          <img class="tour-service-card__image" src="/uploads/tours/yala-elephants.jpg" alt="Elephants and wildlife on a Sri Lankan safari" loading="lazy" />
+          <h3>Day Tours & Multi-Day Trips</h3>
+          <p>Plan a customized sightseeing itinerary along the southern coast and across the island.</p>
+          <ul class="amenity-list tour-service-card__list">
+            <li>Guided excursions exploring Galle's heritage and nearby white tea estates</li>
+            <li>Yala, Udawalawe, and Sinharaja wildlife and nature trips</li>
+            <li>Mirissa whale watching excursions</li>
           </ul>
-          <p>Promoted villa packages include day-out, night-out, full-day, family and group options. Ask for current availability and rates.</p>
+          <a class="btn btn--whatsapp" href={waLink(settings.whatsapp, 'Hi, I would like to plan a day tour or multi-day itinerary.')} target="_blank" rel="noopener noreferrer">Plan a tour</a>
         </div>
-        <div class="form-card stack">
-          <h3>Jungle Kitchen Restaurant</h3>
-          <p>The promotions list Jungle Kitchen Restaurant in the Rumassala / Unawatuna area.</p>
-          <p>Per-person prices printed on the supplied poster:</p>
-          <ul class="amenity-list">
-            <li>Breakfast: LKR 250</li>
-            <li>Lunch: LKR 300</li>
-            <li>Dinner: LKR 250</li>
+        <div class="form-card tour-service-card">
+          <img class="tour-service-card__image" src="/uploads/tours/coastal-boats.webp" alt="Boats along Sri Lanka's southern coast" loading="lazy" />
+          <h3>Marine & Coastal Experiences</h3>
+          <p>Discover the coast with locally arranged water activities and private vehicle options.</p>
+          <ul class="amenity-list tour-service-card__list">
+            <li>Diving and snorkeling bookings</li>
+            <li>Scenic boat tours</li>
+            <li>Private hires for long-distance journeys</li>
+            <li>Self-drive or chauffeured car, tuk-tuk, and bike rentals</li>
           </ul>
-          <p>These are the poster prices; please confirm they are still current before ordering.</p>
+          <a class="btn btn--whatsapp" href={waLink(settings.whatsapp, 'Hi, I would like to ask about coastal experiences or vehicle rental.')} target="_blank" rel="noopener noreferrer">Ask about experiences</a>
         </div>
       </div>
-      <div class="form-card stack">
-        <h3>Areas named in the promotions</h3>
-        <p>Rumassala, Unawatuna, Hikkaduwa, Dikwella, Galle Port, Habaraduwa, Ahangama and Cabalana, Matara and Polhena, Thalpe, Gintota, Talalla, Hiriketiya, Tangalla, Kottawa, Deniyaya, Ella, Arugam Bay, Ambalangoda, Ahungalla, Dondra, Mirissa and Weligama.</p>
+      <div class="form-card tour-service-destinations">
+        <h3>Island-wide Transfer Destinations</h3>
+        <p>Colombo, Negombo, Bentota, Kalutara, Hikkaduwa, Ahangama, Weligama, Mirissa, Matara, Thalalla, Dikwella, Tangalle, Yala, Kataragama, Tissamaharama, Udawalawe, Sinharaja, Ella, Nuwara Eliya, Kandy, Sigiriya, Arugam Bay, and Trincomalee.</p>
       </div>
     </div>
   </section>
@@ -97,7 +99,7 @@ const jsonLd = {
             <ContentCard
               href={`/tourism/${t.data.slug}`}
               image={t.data.heroImage}
-              meta={`${t.data.duration} · ${t.data.priceText}`}
+              meta={t.data.duration}
               title={t.data.title}
               excerpt={t.data.excerpt}
               placeholder={false}
@@ -114,4 +116,5 @@ const jsonLd = {
     title={advertisements.title}
     items={advertisements.items}
   />
+
 </BaseLayout>

@@ -4,6 +4,7 @@ import { waLink, telLink } from '../lib/whatsapp';
 interface Props {
   site: {
     phone: string;
+    officeTelephone?: string;
     whatsapp: string;
     email: string;
     address: string;
@@ -20,7 +21,7 @@ const year = new Date().getFullYear();
       <div>
         <div class="footer-brand">Access Green</div>
         <p style="max-width: 36ch; color: rgba(250,246,238,0.75);">
-          Private hilltop villas on Rumassala, Galle — a five-minute walk from Jungle Beach, and one message from a booking.
+          Villa stays, local travel, and construction services in Rumassala and Unawatuna, Galle.
         </p>
         <p lang="si" style="color: rgba(250,246,238,0.6); font-size: 0.85rem;">{site.sinhalaFooter}</p>
       </div>
@@ -41,6 +42,7 @@ const year = new Date().getFullYear();
         <ul>
           <li><a href={waLink(site.whatsapp)}>WhatsApp: +{site.whatsapp}</a></li>
           <li><a href={telLink(site.phone)}>{site.phone}</a></li>
+          {site.officeTelephone && <li><a href={telLink(site.officeTelephone)}>Office: {site.officeTelephone}</a></li>}
           <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
           <li>{site.address}</li>
         </ul>
@@ -58,10 +60,17 @@ const year = new Date().getFullYear();
           )}
         </ul>
       </div>
+
+      <div class="footer-service-areas">
+        <h4>Service Areas</h4>
+        <p style="max-width: 100%; color: rgba(250,246,238,0.75);">
+          Unawatuna, Rumassala, Galle Port, Magalla, Ginthota, Kottawa, Hikkaduwa, Ambalangoda, Ahungalla, Habaraduwa, Thalpe, Ahangama, Kabalana, Weligama, Mirissa, Matara, Polhena, Devinuwara, Thalalla, Hirikatiya, Dikwella, Tangalle, Deniyaya, Ella, and Arugam Bay.
+        </p>
+      </div>
     </div>
 
     <div class="footer-bottom">
-      <span>© {year} Access Green, Rumassala, Galle. Bookings handled directly by the property.</span>
+      <span>© {year} Access Green, Rumassala, Galle. Contact our local team directly.</span>
       <span>
         <a href="/contact">Contact</a> · <a href="/gallery">Gallery</a>
       </span>
